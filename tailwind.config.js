@@ -10,15 +10,17 @@ module.exports = {
       colors: {
         signalBlue: '#0055FF',
         tealAccent: '#00CCCC',
-        darkBg: '#000000',
-        cardBg: '#0A0A0A',
-        borderSubtle: '#1F1F1F',
+        darkBg: '#0B1220',      /* Updated to Deep Slate 60% ground */
+        cardBg: '#121A2B',      /* Updated to refined surface neutral */
+        borderSubtle: '#1E293B',
         whatsapp: '#25D366',
       },
       fontFamily: {
-        sans: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        heading: ['Space Grotesk', 'system-ui', 'sans-serif'],
       },
     },
   },
   plugins: [],
 };
+

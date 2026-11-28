@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>Markos Promotions — Telemarketing, Music &amp; Events in Gulu</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            ink: '#0a0a0a',
+            smoke: '#121212',
+            brand: {
+              DEFAULT: '#F26B21', // Logo Orange
+              hover: '#D95B1A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root { 
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    html {
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+    }
+    input, textarea, select { font-size: 16px; }
+    button, a, [role="button"] {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Hero Staggered Entrance */
+    .stagger > * {
+      animation: enter 1.2s var(--ease-out) both;
+      animation-delay: var(--delay, 0ms);
+    }
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(24px); }
+    }
+
+    /* Apple-style Button Press */
+    .btn-press {
+      transition: transform 160ms var(--ease-out), background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+    }
+    .btn-press:active {
+      transform: scale(0.97);
+    }
+
+    /* Service Card Hover & Brand Glow */
+    .service-card {
+      transition: all 0.4s var(--ease-out);
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      background-color: #18181b; /* zinc-900 */
+      box-shadow: 0 0 40px -10px rgba(242, 107, 33, 0.15); /* Brand Orange glow */
+      border-color: rgba(242, 107, 33, 0.4);
+    }
+
+    /* Sticky Header Scroll Effect */
+    .header-scrolled {
+      background-color: rgba(10, 10, 10, 0.95);
+      border-bottom-color: rgba(242, 107, 33, 0.3); /* Subtle brand border */
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Form Submission Pulse */
+    .pulse-highlight {
+      animation: pulse-ring 1.5s var(--ease-out);
+    }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(242, 107, 33, 0.4); }
+      70% { box-shadow: 0 0 0 15px rgba(242, 107, 33, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(242, 107, 33, 0); }
+    }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .stagger > * { animation-name: fade; animation-delay: 0ms; }
+      @keyframes fade { from { opacity: 0; } }
+      .service-card:hover { transform: none; box-shadow: none; }
+      .pulse-highlight { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-ink text-zinc-100 font-sans antialiased selection:bg-brand selection:text-white">
+
+  <!-- Header -->
+  <header id="mainHeader" class="sticky top-0 z-50 bg-ink/85 backdrop-blur-md border-b border-zinc-800/60 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-2 group z-50">
+        <img 
+          src="../assets/images/markos-logo.png" 
+          alt="Markos Promotions" 
+          class="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div class="hidden flex-col">
+          <span class="text-lg font-black uppercase tracking-tight text-white">Markos</span>
+          <span class="text-[10px] font-medium text-zinc-500 uppercase tracking-widest">Promotions</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <a href="#services" class="hover:text-brand transition-colors duration-300">Services</a>
+        <a href="#proof" class="hover:text-brand transition-colors duration-300">Proof</a>
+        <a href="#consultation" class="hover:text-brand transition-colors duration-300">Consultation</a>
+      </nav>
+
+      <a href="#consultation" class="btn-press bg-brand hover:bg-brand-hover text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-sm transition shadow-[0_0_15px_rgba(242,107,33,0.3)]">
+        Book Consultation
+      </a>
+    </div>
+  </header>
+
+  <!-- 1. Hero -->
+  <section id="hero" class="relative overflow-hidden border-b border-zinc-800/60">
+    <div class="max-w-7xl mx-auto px-5 pt-16 md:pt-24 pb-20 md:pb-28">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-6 items-end">
+
+        <div class="lg:col-span-7 stagger">
+          <h1 style="--delay: 0ms" class="text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] font-black tracking-[-0.03em] leading-[0.95] text-white mb-8">
+            We get<br />
+            <span class="text-brand">you heard.</span>
+          </h1>
+          <p style="--delay: 100ms" class="text-base sm:text-lg text-zinc-400 max-w-xl leading-relaxed mb-10">
+            Telemarketing that converts, music campaigns that travel, and event nights that actually fill the room. Based in Gulu.
+          </p>
+          <div style="--delay: 200ms" class="flex flex-wrap items-center gap-3">
+            <a href="#consultation" class="btn-press bg-brand hover:bg-brand-hover text-white font-bold text-sm px-7 py-4 rounded-sm transition shadow-lg shadow-brand/20">
+              Start a Project
+            </a>
+            <a href="tel:+256763358447" class="btn-press border border-zinc-700 hover:border-zinc-400 text-white font-semibold text-sm px-7 py-4 rounded-sm transition">
+              +256 763 358447
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 relative">
+          <div class="absolute -inset-4 bg-brand/10 blur-3xl rounded-full pointer-events-none opacity-50"></div>
+          
+          <div class="aspect-[4/5] bg-zinc-900 border border-zinc-800 rounded-sm overflow-hidden relative z-10">
+            <img
+              src="../assets/images/markos-hero.webp"
+              alt="Markos Promotions live event"
+              class="w-full h-full object-cover transition-transform duration-[1.5s] ease-out hover:scale-105"
+              loading="eager"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden absolute inset-0 flex-col items-center justify-center bg-gradient-to-tr from-zinc-900 via-zinc-900 to-zinc-800">
+              <span class="text-xs font-bold uppercase tracking-widest text-zinc-500">markos-hero.webp</span>
+              <span class="text-[10px] text-zinc-600 mt-2">../assets/images/</span>
+            </div>
+          </div>
+
+          <div class="absolute -bottom-6 -left-6 sm:-left-8 bg-brand text-white rounded-sm px-4 py-3 rotate-[-6deg] shadow-xl shadow-black/40 z-20">
+            <div class="text-[10px] font-black uppercase tracking-wider leading-none">Est. Gulu</div>
+            <div class="text-2xl font-black leading-none mt-1">Northern UG</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Services -->
+  <section id="services" class="py-24 md:py-32 border-b border-zinc-800/60 bg-smoke">
+    <div class="max-w-6xl mx-auto px-5">
+      
+      <div class="grid lg:grid-cols-12 gap-8 mb-16">
+        <div class="lg:col-span-5">
+          <h2 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1]">
+            Three things.<br />
+            <span class="text-zinc-500">Done loud.</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-7 flex items-end">
+          <p class="text-base text-zinc-400 leading-relaxed max-w-xl">
+            Pick a lane. We'll pre-fill your brief for a WhatsApp consultation with the Gulu team.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        
+        <a href="#consultation" data-service="Telemarketing" class="select-service-btn group service-card bg-ink border border-zinc-800 rounded-lg p-8 sm:p-10 flex flex-col justify-between min-h-[380px]">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand">01 / Outreach</span>
+            <h3 class="text-2xl sm:text-3xl font-black text-white mt-4 mb-4 leading-tight">Telemarketing</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed group-hover:text-zinc-300 transition-colors duration-300">
+              Structured phone outreach, follow-ups, and lead generation for businesses ready to convert prospects into real accounts.
+            </p>
+          </div>
+          <div class="mt-8 flex items-center gap-2 text-brand font-bold text-sm">
+            Select service
+            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+          </div>
+        </a>
+
+        <a href="#consultation" data-service="Music Marketing" class="select-service-btn group service-card bg-ink border border-zinc-800 rounded-lg p-8 sm:p-10 flex flex-col justify-between min-h-[380px]">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand">02 / Artists</span>
+            <h3 class="text-2xl sm:text-3xl font-black text-white mt-4 mb-4 leading-tight">Music Marketing</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed group-hover:text-zinc-300 transition-colors duration-300">
+              Release push, audience growth, and brand positioning for artists, producers, and labels in Gulu and across Uganda.
+            </p>
+          </div>
+          <div class="mt-8 flex items-center gap-2 text-brand font-bold text-sm">
+            Select service
+            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+          </div>
+        </a>
+
+        <a href="#consultation" data-service="Event Organizing" class="select-service-btn group service-card bg-ink border border-zinc-800 rounded-lg p-8 sm:p-10 flex flex-col justify-between min-h-[380px]">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand">03 / Events</span>
+            <h3 class="text-2xl sm:text-3xl font-black text-white mt-4 mb-4 leading-tight">Event Organizing</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed group-hover:text-zinc-300 transition-colors duration-300">
+              Planning, promotion, and on-ground coordination for concerts, brand activations, and corporate gatherings.
+            </p>
+          </div>
+          <div class="mt-8 flex items-center gap-2 text-brand font-bold text-sm">
+            Select service
+            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Proof -->
+  <section id="proof" class="py-24 md:py-32 border-b border-zinc-800/60">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="max-w-4xl mb-16">
+        <span class="text-xs font-bold uppercase tracking-widest text-zinc-500 block mb-6">Real Results</span>
+        <p class="text-2xl sm:text-4xl md:text-5xl font-black text-white leading-[1.1] tracking-tight">
+          "Professional, responsive, and delivered <span class="text-brand">results beyond our expectations</span> for our event and promotional push."
+        </p>
+        <div class="mt-6 text-sm text-zinc-400">
+          <strong class="text-white">Makmot Ephraim</strong> — Client Feedback
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div class="aspect-[4/3] bg-zinc-900 border border-zinc-800 rounded-sm overflow-hidden relative">
+          <img
+            src="../assets/images/markos-studio.webp"
+            alt="Studio and artist campaign"
+            class="w-full h-full object-cover transition-transform duration-[1.5s] ease-out hover:scale-105"
+            loading="lazy"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden absolute inset-0 flex-col items-start justify-end p-6 bg-gradient-to-t from-zinc-950 via-zinc-900/60 to-transparent">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand">markos-studio.webp</span>
+            <span class="text-sm text-zinc-400 mt-1">Artist Campaigns</span>
+          </div>
+        </div>
+
+        <div class="aspect-[4/3] bg-zinc-900 border border-zinc-800 rounded-sm overflow-hidden relative">
+          <img
+            src="../assets/images/markos-event.webp"
+            alt="Event and brand activation"
+            class="w-full h-full object-cover transition-transform duration-[1.5s] ease-out hover:scale-105"
+            loading="lazy"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden absolute inset-0 flex-col items-start justify-end p-6 bg-gradient-to-t from-zinc-950 via-zinc-900/60 to-transparent">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand">markos-event.webp</span>
+            <span class="text-sm text-zinc-400 mt-1">Live Events</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Consultation Form -->
+  <section id="consultation" class="py-24 md:py-32 bg-smoke">
+    <div class="max-w-3xl mx-auto px-5">
+      <div class="mb-10">
+        <h2 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1]">
+          Let's talk.
+        </h2>
+        <p class="text-base text-zinc-400 mt-4 max-w-lg leading-relaxed">
+          Pick a service and drop your name. We'll open WhatsApp with everything ready to send.
+        </p>
+      </div>
+
+      <form id="consultForm" class="bg-ink border border-zinc-800 rounded-lg p-6 md:p-8 space-y-5">
+        <div>
+          <label for="serviceSelect" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Service</label>
+          <select id="serviceSelect" class="w-full bg-smoke border border-zinc-700 rounded-md px-3.5 py-3 text-sm text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all duration-300">
+            <option value="Telemarketing">Telemarketing</option>
+            <option value="Music Marketing">Music Marketing</option>
+            <option value="Event Organizing">Event Organizing</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="clientName" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Your Name or Brand</label>
+          <input type="text" id="clientName" required placeholder="Artist, business, or organization" class="w-full bg-smoke border border-zinc-700 rounded-md px-3.5 py-3 text-sm text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all duration-300" />
+        </div>
+
+        <div class="pt-2">
+          <button type="submit" class="btn-press bg-brand hover:bg-brand-hover text-white text-sm font-bold px-7 py-3.5 rounded-md transition shadow-lg shadow-brand/20 w-full">
+            Send via WhatsApp
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 5. Footer -->
+  <footer id="footer" class="py-14 bg-ink text-zinc-400 border-t border-zinc-800/60">
+    <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-10 items-start">
+      <div>
+        <h3 class="text-lg font-black text-white tracking-tight">Markos Promotions</h3>
+        <dl class="space-y-3 text-sm mt-4">
+          <div>
+            <dt class="inline font-semibold text-zinc-200">Location: </dt>
+            <dd class="inline">Ongako, Gulu, Uganda</dd>
+          </div>
+          <div>
+            <dt class="inline font-semibold text-zinc-200">Phone / WhatsApp: </dt>
+            <dd class="inline"><a href="tel:+256763358447" class="hover:text-brand transition-colors duration-300">+256 763 358447</a></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="md:text-right text-xs text-zinc-500 flex flex-col md:items-end justify-between h-full">
+        <p>&copy; <span id="year"></span> Markos Promotions. All rights reserved.</p>
+        <p class="mt-2 text-[10px] uppercase tracking-wider text-zinc-600">
+          Powered by <a href="#" class="text-zinc-400 hover:text-brand transition-colors duration-300 font-bold">Gabriel Digital</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* 1. Sticky Header Scroll Effect */
+    const header = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        header.classList.add('header-scrolled');
+      } else {
+        header.classList.remove('header-scrolled');
+      }
+    });
+
+    /* 2. Service Selection (Pre-fills and highlights the form) */
+    const serviceSelect = document.getElementById('serviceSelect');
+    const consultForm = document.getElementById('consultForm');
+    const clientNameInput = document.getElementById('clientName');
+
+    document.querySelectorAll('.select-service-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chosenService = btn.getAttribute('data-service');
+        if (chosenService) {
+          serviceSelect.value = chosenService;
+          
+          consultForm.classList.add('pulse-highlight');
+          setTimeout(() => consultForm.classList.remove('pulse-highlight'), 1500);
+          
+          setTimeout(() => {
+            clientNameInput.focus({ preventScroll: true });
+          }, 600);
+        }
+      });
+    });
+
+    /* 3. WhatsApp Form Submission */
+    consultForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const service = serviceSelect.value;
+      const name = clientNameInput.value.trim();
+
+      if (!name) {
+        clientNameInput.classList.add('border-red-500');
+        return;
+      }
+      clientNameInput.classList.remove('border-red-500');
+
+      const message =
+        `Hello Markos Promotions,\n\n` +
+        `I'd like to request a consultation:\n\n` +
+        `• *Service:* ${service}\n` +
+        `• *Name/Brand:* ${name}\n\n` +
+        `Please let me know the next steps. Thank you.`;
+
+      window.open(`https://wa.me/256763358447?text=${encodeURIComponent(message)}`, '_blank');
+    });
+  </script>
+</body>
+</html>

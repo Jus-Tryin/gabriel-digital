@@ -3,12 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-  <meta name="description" content="Jonako Investment Ltd offers vehicle hire with experienced drivers in Gulu, Uganda for Murchison Falls trips, family holidays, NGO retreats, group travel, weddings, and town hire across Uganda." />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f5f9" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f172a" />
-
-  <title>Jonako Investment Ltd | Vehicle Hire &amp; Travel — Gulu, Uganda</title>
-
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4F5F7" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F294A" />
+  <title>Jonako Investment Ltd — Vehicle Hire &amp; Travel, Gulu</title>
+  
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -16,6 +14,10 @@
         extend: {
           fontFamily: {
             sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            navy: { DEFAULT: '#0F294A', dark: '#0B192C', hover: '#193E6E' },
+            silver: { DEFAULT: '#F4F5F7', dark: '#EAECEF' }
           }
         }
       }
@@ -23,502 +25,288 @@
   </script>
 
   <style>
-    :root {
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-tactile: cubic-bezier(0.2, 0, 0, 1);
-    }
-
-    html {
-      -webkit-tap-highlight-color: transparent;
-      scroll-padding-top: 76px;
-    }
-
-    input, textarea, select {
-      font-size: 16px;
-    }
-
-    button, a, [role="button"] {
-      touch-action: manipulation;
-    }
-
+    :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+    html { -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+    input, textarea, select { font-size: 16px; }
+    button, a, [role="button"] { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    .reveal-item {
-      opacity: 0;
-      transform: translateY(10px);
-      animation: settleIn 650ms var(--ease-out-expo) forwards;
-      animation-delay: var(--delay, 0ms);
-    }
-
-    @keyframes settleIn {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .hero-slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transform: scale(1.03);
-      transition: opacity 850ms var(--ease-out-expo), transform 1100ms var(--ease-out-expo);
-      will-change: opacity, transform;
-    }
-
-    .hero-slide.active {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .tactile-btn {
-      transition: transform 150ms var(--ease-tactile), background-color 180ms var(--ease-tactile), border-color 180ms var(--ease-tactile), color 180ms var(--ease-tactile), box-shadow 180ms var(--ease-tactile);
-    }
-
-    .tactile-btn:active {
-      transform: scale(0.975);
-    }
-
-    .fleet-card {
-      transition: transform 240ms var(--ease-out-expo), box-shadow 240ms var(--ease-out-expo), border-color 240ms var(--ease-out-expo);
-    }
-
-    @media (hover: hover) {
-      .fleet-card:hover {
-        transform: translateY(-3px);
-      }
-    }
-
-    .pb-safe {
-      padding-bottom: env(safe-area-inset-bottom, 1rem);
-    }
-
+    .stagger > * { animation: enter 1s var(--ease-out) both; animation-delay: var(--delay, 0ms); }
+    @keyframes enter { from { opacity: 0; transform: translateY(16px); } }
+    .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s var(--ease-out), transform 1.4s var(--ease-out); transform: scale(1.03); will-change: opacity, transform; }
+    .hero-slide.active { opacity: 1; transform: scale(1); }
+    .btn-press { transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out); }
+    .btn-press:active { transform: scale(0.98); }
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal-item {
-        opacity: 1;
-        transform: none;
-        animation: none;
-      }
-      .hero-slide {
-        transition: opacity 250ms linear;
-        transform: none !important;
-      }
-      .tactile-btn,
-      .tactile-btn:active,
-      .fleet-card,
-      .fleet-card:hover {
-        transition: none;
-        transform: none;
-      }
+      .stagger > * { animation-name: fade; animation-delay: 0ms; }
+      @keyframes fade { from { opacity: 0; } }
+      .hero-slide { transition: opacity 0.4s ease; transform: none !important; }
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-900 font-sans antialiased selection:bg-slate-900 selection:text-white">
+<body class="bg-silver text-slate-900 font-sans antialiased selection:bg-navy selection:text-white">
 
   <!-- Header -->
-  <header class="sticky top-0 z-50 bg-[#0f172a]/95 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex items-center justify-between gap-4">
-      <a href="#hero" class="flex flex-col group shrink-0">
-        <span class="text-xl sm:text-2xl font-black tracking-tight text-white leading-none">JONAKO</span>
-        <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-slate-400 font-bold mt-0.5 group-hover:text-slate-200 transition-colors">Investment Ltd</span>
+  <header class="sticky top-0 z-50 bg-silver/90 backdrop-blur-md border-b border-slate-300/60">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+      <a href="#hero" class="tracking-tight flex items-baseline gap-1.5">
+        <span class="text-lg font-black uppercase tracking-tight text-navy">Jonako</span>
+        <span class="text-xs font-semibold text-slate-500">Investment Ltd</span>
       </a>
-
-      <nav aria-label="Primary Navigation" class="hidden md:flex gap-8 text-sm font-semibold text-slate-300">
-        <a href="#trips" class="hover:text-white transition-colors">Trips We Run</a>
-        <a href="#roster" class="hover:text-white transition-colors">Fleet</a>
-        <a href="#booking" class="hover:text-white transition-colors">Book Now</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#proposition" class="hover:text-navy transition">Overview</a>
+        <a href="#roster" class="hover:text-navy transition">Fleet</a>
+        <a href="#booking" class="hover:text-navy transition">Booking</a>
+        <a href="#footer" class="hover:text-navy transition">Contact</a>
       </nav>
-
-      <a href="https://wa.me/256776244105?text=Hello%20Jonako%20Investment%20Ltd%2C%20I%20would%20like%20to%20book%20a%20trip%20now."
-         target="_blank" rel="noopener noreferrer"
-         class="tactile-btn bg-white hover:bg-slate-200 text-slate-900 font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm inline-flex items-center gap-2 shrink-0">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 shrink-0" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        <span>Book Your Trip Now</span>
+      <a href="#booking" class="btn-press bg-navy hover:bg-navy-hover text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-sm transition shadow-sm">
+        Book Your Trip
       </a>
     </div>
   </header>
 
   <!-- 1. Hero Section -->
-  <section id="hero" class="relative min-h-[86svh] flex items-center justify-center overflow-hidden bg-slate-950">
+  <section id="hero" class="relative min-h-[85svh] md:min-h-[90svh] flex items-center overflow-hidden bg-navy-dark">
     <div class="absolute inset-0 z-0">
       <div class="hero-slide active" data-slide="0">
-        <img src="../assets/images/4WD-Van.webp" alt="Jonako 4WD Van and passenger vehicle for trips across Uganda" decoding="async" class="w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/55 to-slate-900/35"></div>
+        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2070&q=80" alt="Safari vehicle on an East African road" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy-dark/40 to-transparent"></div>
       </div>
       <div class="hero-slide" data-slide="1">
-        <img src="../assets/images/coaster.webp" alt="Jonako group coaster and minibus for retreats and team travel" decoding="async" class="w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/55 to-slate-900/35"></div>
+        <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=2070&q=80" alt="Minivan on the road" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy-dark/40 to-transparent"></div>
       </div>
       <div class="hero-slide" data-slide="2">
-        <img src="../assets/images/bridal.webp" alt="Jonako bridal vehicle for weddings and celebrations" decoding="async" class="w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/55 to-slate-900/35"></div>
+        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=2070&q=80" alt="Executive saloon car" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy-dark/40 to-transparent"></div>
       </div>
     </div>
-
-    <div class="relative z-10 w-full max-w-5xl mx-auto px-4 py-16">
-      <div class="max-w-3xl">
-        <h1 style="--delay: 0ms" class="reveal-item text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.06] mb-5 drop-shadow-lg">
-          Dependable Vehicle Hire for <span class="text-slate-300">Every Journey.</span>
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-5 py-20">
+      <div class="stagger max-w-3xl">
+        <p style="--delay: 0ms" class="text-sm font-semibold text-slate-300 mb-4">Gulu, Uganda — Nationwide Transport &amp; Tours</p>
+        <h1 style="--delay: 100ms" class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.02] mb-6">
+          Dependable vehicles for work, travel, and events across Uganda.
         </h1>
-
-        <p style="--delay: 80ms" class="reveal-item text-slate-200 text-base sm:text-lg md:text-xl max-w-2xl leading-relaxed mb-8 drop-shadow-md">
-          Heading to Murchison Falls, planning a family holiday, moving an NGO team, or organizing a group trip? Ride with experienced drivers and 15 to 44-seater vans, minibuses, 4x4s, and family cars.
+        <p style="--delay: 200ms" class="text-base sm:text-lg text-slate-200 max-w-xl leading-relaxed mb-8">
+          Based in Pece Division, Gulu, Jonako Investment Ltd provides practical vehicles tailored to your route and schedule.
         </p>
-
-        <div style="--delay: 160ms" class="reveal-item flex flex-col sm:flex-row gap-3 mb-9">
-          <a href="#booking" class="tactile-btn bg-white text-slate-900 hover:bg-slate-200 font-bold text-sm sm:text-base px-7 py-4 rounded-xl text-center shadow-lg">
-            Book Your Trip Now
-          </a>
-          <a href="#roster" class="tactile-btn bg-slate-800/85 hover:bg-slate-700/85 backdrop-blur-md border border-slate-600 text-white font-bold text-sm sm:text-base px-7 py-4 rounded-xl text-center">
-            Explore Fleet
-          </a>
-        </div>
-
-        <div style="--delay: 240ms" class="reveal-item grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl text-xs sm:text-sm text-slate-200">
-          <div class="bg-slate-950/65 border border-white/10 rounded-xl px-3.5 py-2.5 backdrop-blur-sm">
-            <strong class="block text-white font-bold">Murchison &amp; Upcountry</strong>
-            <span>4x4s &amp; long-route drivers</span>
-          </div>
-          <div class="bg-slate-950/65 border border-white/10 rounded-xl px-3.5 py-2.5 backdrop-blur-sm">
-            <strong class="block text-white font-bold">NGO Retreats &amp; Groups</strong>
-            <span>15 to 44-seat buses &amp; vans</span>
-          </div>
-          <div class="bg-slate-950/65 border border-white/10 rounded-xl px-3.5 py-2.5 backdrop-blur-sm">
-            <strong class="block text-white font-bold">Family &amp; Event Trips</strong>
-            <span>Holidays, ceremonies &amp; town runs</span>
-          </div>
+        <div style="--delay: 300ms" class="flex flex-wrap items-center gap-3">
+          <a href="#booking" class="btn-press bg-white text-navy hover:bg-slate-200 font-semibold text-sm sm:text-base px-7 py-3.5 rounded-sm transition-colors shadow-lg">Book Your Trip</a>
+          <a href="#roster" class="btn-press bg-transparent border border-white/40 text-white hover:bg-white/10 font-semibold text-sm sm:text-base px-7 py-3.5 rounded-sm transition-colors">Explore the Fleet</a>
         </div>
       </div>
     </div>
-
-    <div class="absolute bottom-6 left-0 right-0 z-20 flex justify-center gap-2.5">
-      <button type="button" class="slider-dot tactile-btn w-8 h-1.5 rounded-full bg-white" data-target="0" aria-label="Go to slide 1"></button>
-      <button type="button" class="slider-dot tactile-btn w-2 h-1.5 rounded-full bg-white/40 hover:bg-white/60" data-target="1" aria-label="Go to slide 2"></button>
-      <button type="button" class="slider-dot tactile-btn w-2 h-1.5 rounded-full bg-white/40 hover:bg-white/60" data-target="2" aria-label="Go to slide 3"></button>
+    <div class="absolute bottom-8 left-0 right-0 z-20 flex justify-center gap-2">
+      <button class="slider-dot w-10 h-[2px] bg-white transition-all duration-300" data-target="0" aria-label="Slide 1"></button>
+      <button class="slider-dot w-4 h-[2px] bg-white/40 hover:bg-white/60 transition-all duration-300" data-target="1" aria-label="Slide 2"></button>
+      <button class="slider-dot w-4 h-[2px] bg-white/40 hover:bg-white/60 transition-all duration-300" data-target="2" aria-label="Slide 3"></button>
     </div>
   </section>
 
-  <!-- 2. Trips & Occasions Section -->
-  <section id="trips" class="py-16 md:py-24 bg-slate-100">
-    <div class="max-w-6xl mx-auto px-4">
-      <div class="max-w-2xl mb-12">
-        <span class="text-xs font-extrabold uppercase tracking-widest text-slate-500">Where We Take You</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mt-2">
-          Built for real trips across Northern Uganda and beyond.
-        </h2>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
-        <div class="fleet-card bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md hover:border-slate-300 flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Murchison Falls &amp; Field Runs</span>
-            <h3 class="text-lg font-bold text-slate-900 mt-3 mb-2">Park Trips, Safaris &amp; Upcountry</h3>
-            <p class="text-sm text-slate-600 leading-relaxed mb-6">
-              Planning a trip to Murchison Falls, a field visit, or a long-distance run to Kampala or neighboring districts? Go with capable 4x4s, SUVs, and experienced drivers who know the roads.
-            </p>
-          </div>
-          <a href="#booking" data-preset-trip="Murchison Falls / Upcountry Trip" class="preset-trip-link text-sm font-bold text-slate-900 hover:underline inline-flex items-center gap-1">
-            <span>Book a Murchison / field trip</span>
-            <span aria-hidden="true">&rarr;</span>
-          </a>
+  <!-- 2. Value Proposition -->
+  <section id="proposition" class="py-20 md:py-28 bg-silver">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="grid md:grid-cols-12 gap-8 pb-14">
+        <div class="md:col-span-5">
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-950 leading-[1.08]">Straightforward transport built around your trip.</h2>
         </div>
-
-        <div class="fleet-card bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md hover:border-slate-300 flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Family Holidays &amp; Ceremonies</span>
-            <h3 class="text-lg font-bold text-slate-900 mt-3 mb-2">Holiday Family Trips &amp; Weddings</h3>
-            <p class="text-sm text-slate-600 leading-relaxed mb-6">
-              Keep everyone together for festive holidays, family visits, weddings, or everyday Gulu town errands with comfortable family vehicles, saloons, and bridal cars.
-            </p>
-          </div>
-          <a href="#booking" data-preset-trip="Family Holiday / Event Trip" class="preset-trip-link text-sm font-bold text-slate-900 hover:underline inline-flex items-center gap-1">
-            <span>Book a family or event trip</span>
-            <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-
-        <div class="fleet-card bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md hover:border-slate-300 flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">NGO Retreats &amp; Group Travel</span>
-            <h3 class="text-lg font-bold text-slate-900 mt-3 mb-2">Team Retreats, Workshops &amp; Groups</h3>
-            <p class="text-sm text-slate-600 leading-relaxed mb-6">
-              Moving an NGO team, staff retreat, church or school group, or workshop delegation? Book 15 to 44-seater passenger vans and minibuses that keep your group on schedule.
-            </p>
-          </div>
-          <a href="#booking" data-preset-trip="NGO Retreat / Group Trip" class="preset-trip-link text-sm font-bold text-slate-900 hover:underline inline-flex items-center gap-1">
-            <span>Book an NGO or group trip</span>
-            <span aria-hidden="true">&rarr;</span>
-          </a>
+        <div class="md:col-span-7 flex items-end">
+          <p class="text-slate-700 text-base sm:text-lg leading-relaxed max-w-xl">Whether you need a single saloon car within Gulu town, a minivan for an upcountry tour, or a mini bus for group travel, we confirm vehicle availability and terms directly before dispatch.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- 3. Car Roster Section -->
-  <section id="roster" class="py-16 md:py-24 bg-white border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-6">
+      <div class="grid md:grid-cols-3 gap-10">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-widest text-slate-500">Available Fleet</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mt-2">Pick Your Vehicle &amp; Ride</h2>
-          <p class="text-sm text-slate-500 mt-2 max-w-lg">Select a vehicle below to jump straight to booking with that category ready.</p>
+          <h3 class="text-lg font-bold text-navy mb-3">Matched to the Route</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Distinct vehicle categories allow you to pick the exact capacity and ground clearance your itinerary requires.</p>
         </div>
-        <div class="flex gap-2">
-          <button id="prevBtn" type="button" aria-label="Previous vehicle" class="tactile-btn p-3 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+        <div>
+          <h3 class="text-lg font-bold text-navy mb-3">Anchored in Gulu</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Operate with a local team stationed on Acholi Lane Road in Pece Division, serving Gulu and routes across Uganda.</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-navy mb-3">Direct Booking</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Reach our desk directly by phone, WhatsApp, or email to confirm availability, duration, and rates without middlemen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Car Roster (Local Image Paths Restored) -->
+  <section id="roster" class="py-20 md:py-28 bg-silver-dark">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+        <div>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-950">Car Roster</h2>
+          <p class="text-sm text-slate-600 mt-2">Select a category to pre-fill your booking.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="prevBtn" type="button" aria-label="Previous vehicle" class="btn-press p-3 rounded-sm bg-white border border-slate-300 hover:border-navy text-slate-800 transition disabled:opacity-40 disabled:cursor-not-allowed">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
           </button>
-          <button id="nextBtn" type="button" aria-label="Next vehicle" class="tactile-btn p-3 rounded-xl bg-[#0f172a] text-white hover:bg-slate-800 shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+          <button id="nextBtn" type="button" aria-label="Next vehicle" class="btn-press p-3 rounded-sm bg-navy hover:bg-navy-hover text-white transition disabled:opacity-40 disabled:cursor-not-allowed">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
           </button>
         </div>
       </div>
 
-      <div id="fleetSlider" class="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-4 -mx-4 px-4 sm:mx-0 sm:px-0">
-
-        <!-- Card 1: 4WD Vans -->
-        <article class="fleet-card min-w-[85%] sm:min-w-[45%] lg:min-w-[31.5%] snap-start bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md">
+      <div id="fleetSlider" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2">
+        
+        <!-- Mini Van -->
+        <article class="min-w-[85%] sm:min-w-[46%] lg:min-w-[31.5%] snap-start flex flex-col justify-between bg-white border border-slate-300/80 rounded-sm p-4">
           <div>
-            <div class="aspect-[4/3] rounded-xl bg-slate-900 border border-slate-200 overflow-hidden mb-5 relative group">
-              <img
-                src="../assets/images/4WD-Van.webp"
-                alt="Jonako 4WD Van for Murchison Falls, field runs, and group travel"
+            <div class="aspect-[16/10] rounded-sm bg-slate-200 border border-slate-300 overflow-hidden mb-5 relative group">
+              <img 
+                src="../assets/images/4WD-Van.webp" 
+                alt="Jonako Mini Van available for hire in Gulu" 
+                loading="lazy" 
                 decoding="async"
-                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
               />
-              <div class="hidden absolute inset-0 flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-950 p-4 text-center">
-                <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Fleet Category</span>
-                <span class="text-base font-extrabold text-white mt-1">4WD Vans</span>
+              <div class="hidden absolute inset-0 flex-col items-center justify-center bg-slate-200">
+                <span class="text-xs font-semibold text-slate-500">Mini Van Photo</span>
               </div>
             </div>
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <h3 class="text-lg font-bold text-slate-900">4WD Vans</h3>
-              <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">Parks &amp; Field</span>
+            <div class="flex items-baseline justify-between mb-2">
+              <h3 class="text-lg font-bold text-slate-950">Mini Vans</h3>
+              <span class="text-xs font-medium text-navy">Tours &amp; Upcountry</span>
             </div>
-            <p class="text-sm text-slate-600 leading-relaxed mb-6">
-              Ideal for Murchison Falls trips, upcountry assignments, and travelers who need extra space plus four-wheel drive confidence.
-            </p>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">Practical vans suited for tour groups, field assignments, and long-distance upcountry travel.</p>
           </div>
-          <button type="button" data-vehicle="4WD Vans" class="select-vehicle-btn tactile-btn w-full py-3 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-900 hover:border-slate-900 hover:text-white text-slate-800 font-bold text-sm">
-            Book 4WD Van
-          </button>
+          <a href="#booking" data-vehicle="Mini Vans" class="select-vehicle-btn btn-press inline-block text-center w-full py-2.5 rounded-sm bg-navy hover:bg-navy-hover text-white text-sm font-semibold transition">Select Mini Van</a>
         </article>
 
-        <!-- Card 2: SUVs & Family Cars -->
-        <article class="fleet-card min-w-[85%] sm:min-w-[45%] lg:min-w-[31.5%] snap-start bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md">
+        <!-- Saloon Cars -->
+        <article class="min-w-[85%] sm:min-w-[46%] lg:min-w-[31.5%] snap-start flex flex-col justify-between bg-white border border-slate-300/80 rounded-sm p-4">
           <div>
-            <div class="aspect-[4/3] rounded-xl bg-slate-900 border border-slate-200 overflow-hidden mb-5 relative group">
-              <img
-                src="../assets/images/4WD-Van.webp"
-                alt="Jonako SUV and family car for holiday family trips and road travel"
+            <div class="aspect-[16/10] rounded-sm bg-slate-200 border border-slate-300 overflow-hidden mb-5 relative group">
+              <img 
+                src="../assets/images/Saloon.webp" 
+                alt="Jonako Saloon Car available for hire in Gulu" 
+                loading="lazy" 
                 decoding="async"
-                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
               />
-              <div class="hidden absolute inset-0 flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-950 p-4 text-center">
-                <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Fleet Category</span>
-                <span class="text-base font-extrabold text-white mt-1">SUVs &amp; Family</span>
+              <div class="hidden absolute inset-0 flex-col items-center justify-center bg-slate-200">
+                <span class="text-xs font-semibold text-slate-500">Saloon Car Photo</span>
               </div>
             </div>
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <h3 class="text-lg font-bold text-slate-900">SUVs &amp; Family Cars</h3>
-              <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">Family Holidays</span>
+            <div class="flex items-baseline justify-between mb-2">
+              <h3 class="text-lg font-bold text-slate-950">Saloon Cars</h3>
+              <span class="text-xs font-medium text-navy">Town &amp; Point-to-Point</span>
             </div>
-            <p class="text-sm text-slate-600 leading-relaxed mb-6">
-              Comfortable family vehicles and SUVs for holiday family trips, business travel, and cross-country road journeys.
-            </p>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">Practical everyday sedans for Gulu town movement, meetings, and standard road transfers.</p>
           </div>
-          <button type="button" data-vehicle="SUVs & Family Cars" class="select-vehicle-btn tactile-btn w-full py-3 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-900 hover:border-slate-900 hover:text-white text-slate-800 font-bold text-sm">
-            Book SUV / Family Car
-          </button>
+          <a href="#booking" data-vehicle="Saloon Cars" class="select-vehicle-btn btn-press inline-block text-center w-full py-2.5 rounded-sm bg-navy hover:bg-navy-hover text-white text-sm font-semibold transition">Select Saloon Car</a>
         </article>
 
-        <!-- Card 3: Coasters & Minibuses -->
-        <article class="fleet-card min-w-[85%] sm:min-w-[45%] lg:min-w-[31.5%] snap-start bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md">
+        <!-- Mini Buses -->
+        <article class="min-w-[85%] sm:min-w-[46%] lg:min-w-[31.5%] snap-start flex flex-col justify-between bg-white border border-slate-300/80 rounded-sm p-4">
           <div>
-            <div class="aspect-[4/3] rounded-xl bg-slate-900 border border-slate-200 overflow-hidden mb-5 relative group">
-              <img
-                src="../assets/images/coaster.webp"
-                alt="Jonako Coaster and 15 to 44 seater minibus for NGO retreats and group trips"
+            <div class="aspect-[16/10] rounded-sm bg-slate-200 border border-slate-300 overflow-hidden mb-5 relative group">
+              <img 
+                src="../assets/images/Coaster.webp" 
+                alt="Jonako Mini Bus available for group hire in Gulu" 
+                loading="lazy" 
                 decoding="async"
-                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
               />
-              <div class="hidden absolute inset-0 flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-950 p-4 text-center">
-                <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Fleet Category</span>
-                <span class="text-base font-extrabold text-white mt-1">Coasters &amp; Minibuses</span>
+              <div class="hidden absolute inset-0 flex-col items-center justify-center bg-slate-200">
+                <span class="text-xs font-semibold text-slate-500">Mini Bus Photo</span>
               </div>
             </div>
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <h3 class="text-lg font-bold text-slate-900">Coasters &amp; Minibuses</h3>
-              <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">15–44 Seats</span>
+            <div class="flex items-baseline justify-between mb-2">
+              <h3 class="text-lg font-bold text-slate-950">Mini Buses</h3>
+              <span class="text-xs font-medium text-navy">Group Transport</span>
             </div>
-            <p class="text-sm text-slate-600 leading-relaxed mb-6">
-              Passenger vans and minibuses for 15 to 44 travelers—great for NGO retreats, workshops, conferences, and group trips.
-            </p>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">High-capacity buses built for conferences, institutional delegations, and organized group movement.</p>
           </div>
-          <button type="button" data-vehicle="Coasters & Minibuses (15–44 seats)" class="select-vehicle-btn tactile-btn w-full py-3 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-900 hover:border-slate-900 hover:text-white text-slate-800 font-bold text-sm">
-            Book Coaster / Minibus
-          </button>
+          <a href="#booking" data-vehicle="Mini Buses" class="select-vehicle-btn btn-press inline-block text-center w-full py-2.5 rounded-sm bg-navy hover:bg-navy-hover text-white text-sm font-semibold transition">Select Mini Bus</a>
         </article>
 
-        <!-- Card 4: Bridal Cars -->
-        <article class="fleet-card min-w-[85%] sm:min-w-[45%] lg:min-w-[31.5%] snap-start bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md">
+        <!-- Bridal Cars -->
+        <article class="min-w-[85%] sm:min-w-[46%] lg:min-w-[31.5%] snap-start flex flex-col justify-between bg-white border border-slate-300/80 rounded-sm p-4">
           <div>
-            <div class="aspect-[4/3] rounded-xl bg-slate-900 border border-slate-200 overflow-hidden mb-5 relative group">
-              <img
-                src="../assets/images/bridal.webp"
-                alt="Jonako bridal vehicle for weddings and special events"
+            <div class="aspect-[16/10] rounded-sm bg-slate-200 border border-slate-300 overflow-hidden mb-5 relative group">
+              <img 
+                src="../assets/images/bridal.webp" 
+                alt="Jonako Bridal Car available for weddings in Gulu" 
+                loading="lazy" 
                 decoding="async"
-                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
               />
-              <div class="hidden absolute inset-0 flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-950 p-4 text-center">
-                <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Fleet Category</span>
-                <span class="text-base font-extrabold text-white mt-1">Bridal Cars</span>
+              <div class="hidden absolute inset-0 flex-col items-center justify-center bg-slate-200">
+                <span class="text-xs font-semibold text-slate-500">Bridal Car Photo</span>
               </div>
             </div>
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <h3 class="text-lg font-bold text-slate-900">Bridal Cars</h3>
-              <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">Weddings</span>
+            <div class="flex items-baseline justify-between mb-2">
+              <h3 class="text-lg font-bold text-slate-950">Bridal Cars</h3>
+              <span class="text-xs font-medium text-navy">Weddings &amp; Events</span>
             </div>
-            <p class="text-sm text-slate-600 leading-relaxed mb-6">
-              Dedicated wedding and ceremony vehicles reserved early so your big day moves smoothly from start to finish.
-            </p>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">Presentable ceremony vehicles arranged ahead of schedule for weddings and special occasions.</p>
           </div>
-          <button type="button" data-vehicle="Bridal Cars" class="select-vehicle-btn tactile-btn w-full py-3 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-900 hover:border-slate-900 hover:text-white text-slate-800 font-bold text-sm">
-            Book Bridal Car
-          </button>
-        </article>
-
-        <!-- Card 5: Saloon & Specialty -->
-        <article class="fleet-card min-w-[85%] sm:min-w-[45%] lg:min-w-[31.5%] snap-start bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md">
-          <div>
-            <div class="aspect-[4/3] rounded-xl bg-slate-900 border border-slate-200 overflow-hidden mb-5 relative group">
-              <img
-                src="../assets/images/saloon.webp"
-                alt="Jonako saloon vehicle for town trips and daily errands"
-                decoding="async"
-                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div class="hidden absolute inset-0 flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-950 p-4 text-center">
-                <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Fleet Category</span>
-                <span class="text-base font-extrabold text-white mt-1">Saloon &amp; Specialty</span>
-              </div>
-            </div>
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <h3 class="text-lg font-bold text-slate-900">Saloon &amp; Specialty</h3>
-              <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">Town &amp; Cargo</span>
-            </div>
-            <p class="text-sm text-slate-600 leading-relaxed mb-6">
-              Convenient saloons for town errands and appointments, plus trucks and specialty vehicles on request.
-            </p>
-          </div>
-          <button type="button" data-vehicle="Saloon / Specialty Vehicle" class="select-vehicle-btn tactile-btn w-full py-3 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-900 hover:border-slate-900 hover:text-white text-slate-800 font-bold text-sm">
-            Book Saloon / Specialty
-          </button>
+          <a href="#booking" data-vehicle="Bridal Cars" class="select-vehicle-btn btn-press inline-block text-center w-full py-2.5 rounded-sm bg-navy hover:bg-navy-hover text-white text-sm font-semibold transition">Select Bridal Car</a>
         </article>
 
       </div>
     </div>
   </section>
 
-  <!-- 4. Bookings Section -->
-  <section id="booking" class="py-16 md:py-24 bg-slate-100">
-    <div class="max-w-4xl mx-auto px-4">
-      <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-2xl shadow-slate-300/60">
-        <div class="mb-6">
-          <span class="text-xs font-extrabold uppercase tracking-widest text-slate-400">Fast Booking</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mt-2 mb-2">Book Your Trip Now</h2>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Dates fill up fast for holidays, NGO retreats, and group travel. Enter your trip details below to send your booking request straight to WhatsApp with an experienced driver ready to help.
-          </p>
-        </div>
-
-        <form id="quoteForm" class="grid sm:grid-cols-2 gap-5">
-          <div>
-            <label for="vehicleType" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Vehicle Category</label>
-            <select id="vehicleType" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm text-slate-900 focus:outline-none focus:border-slate-800 focus:ring-2 focus:ring-slate-800/20 transition-all">
-              <option value="4WD Vans">4WD Vans</option>
-              <option value="SUVs & Family Cars">SUVs &amp; Family Cars</option>
-              <option value="Coasters & Minibuses (15–44 seats)">Coasters &amp; Minibuses (15–44 seats)</option>
-              <option value="Bridal Cars">Bridal Cars</option>
-              <option value="Saloon / Specialty Vehicle">Saloon / Specialty Vehicle</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="passengers" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Passengers / Group Size</label>
-            <input type="number" id="passengers" min="1" max="60" placeholder="e.g. 5 family or 30 retreat" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm text-slate-900 focus:outline-none focus:border-slate-800 focus:ring-2 focus:ring-slate-800/20 transition-all" />
-          </div>
-
-          <div class="sm:col-span-2">
-            <label for="tripArea" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Trip Destination / Route</label>
-            <input type="text" id="tripArea" required placeholder="e.g. Murchison Falls, NGO retreat in Gulu, family trip to Kampala" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm text-slate-900 focus:outline-none focus:border-slate-800 focus:ring-2 focus:ring-slate-800/20 transition-all" />
-          </div>
-
-          <div>
-            <label for="startDate" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Start Date</label>
-            <input type="date" id="startDate" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm text-slate-900 focus:outline-none focus:border-slate-800 focus:ring-2 focus:ring-slate-800/20 transition-all" />
-          </div>
-
-          <div>
-            <label for="tripDays" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Number of Days</label>
-            <input type="number" id="tripDays" min="1" max="365" value="1" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-sm text-slate-900 focus:outline-none focus:border-slate-800 focus:ring-2 focus:ring-slate-800/20 transition-all" />
-          </div>
-
-          <div class="sm:col-span-2 mt-2">
-            <button type="submit" class="tactile-btn w-full bg-[#0f172a] hover:bg-slate-800 text-white font-bold text-base py-4 px-6 rounded-xl shadow-md flex items-center justify-center gap-2">
-              <span>Book Your Trip Now on WhatsApp</span>
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
-            </button>
-          </div>
-        </form>
-
-        <div id="fallbackBox" class="hidden mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-700">
-          <p class="font-semibold text-slate-900 mb-1">Your booking message is ready:</p>
-          <p id="messagePreview" class="text-xs text-slate-600 whitespace-pre-line bg-white border border-slate-200 rounded-xl p-3 mb-3"></p>
-          <div class="flex flex-wrap gap-4">
-            <a id="directWaLink" href="#" target="_blank" rel="noopener noreferrer" class="underline font-bold text-slate-900">Open WhatsApp</a>
-            <a href="tel:+256776244105" class="underline font-semibold text-slate-700">Call +256 776 244105</a>
-            <a href="tel:+256772612758" class="underline font-semibold text-slate-700">Call +256 772 612758</a>
-          </div>
-        </div>
+  <!-- 4. Booking Form -->
+  <section id="booking" class="py-20 md:py-28 bg-silver">
+    <div class="max-w-4xl mx-auto px-5">
+      <div class="mb-10">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-950">Book Your Trip</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-lg">Submit your trip details to open a pre-filled WhatsApp inquiry with our Gulu office.</p>
       </div>
+      <form id="quoteForm" class="bg-white border border-slate-300/80 rounded-sm p-6 md:p-8 grid sm:grid-cols-2 gap-5">
+        <div class="sm:col-span-2">
+          <label for="vehicleType" class="block text-xs font-semibold text-slate-700 mb-2">Vehicle Category</label>
+          <select id="vehicleType" class="w-full bg-silver border border-slate-300 rounded-sm px-3.5 py-3 text-sm text-slate-950 focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy transition">
+            <option value="Mini Vans">Mini Vans</option>
+            <option value="Saloon Cars">Saloon Cars</option>
+            <option value="Mini Buses">Mini Buses</option>
+            <option value="Bridal Cars">Bridal Cars</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="tripArea" class="block text-xs font-semibold text-slate-700 mb-2">Destination or Route</label>
+          <input type="text" id="tripArea" placeholder="e.g. Gulu, Lira, Kampala, Murchison Falls" class="w-full bg-silver border border-slate-300 rounded-sm px-3.5 py-3 text-sm text-slate-950 focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy transition" />
+        </div>
+        <div>
+          <label for="startDate" class="block text-xs font-semibold text-slate-700 mb-2">Start Date</label>
+          <input type="date" id="startDate" class="w-full bg-silver border border-slate-300 rounded-sm px-3.5 py-3 text-sm text-slate-950 focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy transition" />
+        </div>
+        <div>
+          <label for="tripDays" class="block text-xs font-semibold text-slate-700 mb-2">Duration (Days)</label>
+          <input type="number" id="tripDays" min="1" value="1" class="w-full bg-silver border border-slate-300 rounded-sm px-3.5 py-3 text-sm text-slate-950 focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy transition" />
+        </div>
+        <div class="sm:col-span-2 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-200">
+          <span class="text-xs text-slate-500">Direct booking line: <a href="tel:+256776244105" class="text-navy font-semibold hover:underline">+256 776 244105</a></span>
+          <button type="submit" class="btn-press bg-navy hover:bg-navy-hover text-white text-sm font-semibold px-7 py-3 rounded-sm transition shadow-sm w-full sm:w-auto">Send via WhatsApp</button>
+        </div>
+      </form>
     </div>
   </section>
 
-  <!-- 5. Footer Section -->
-  <footer id="footer" class="py-12 sm:py-16 bg-[#0f172a] text-slate-400 pb-safe">
-    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-start">
+  <!-- 5. Footer -->
+  <footer id="footer" class="py-16 bg-navy-dark text-slate-300 pb-safe">
+    <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-10 items-start">
       <div>
-        <h3 class="text-xl font-extrabold text-white tracking-tight">Jonako Investment Ltd</h3>
-        <p class="text-sm text-slate-300 font-semibold mt-1 mb-6">Tours, Travel &amp; Vehicle Hire — Gulu, Uganda</p>
-        <ul class="space-y-3 text-sm">
-          <li class="flex items-start gap-3">
-            <svg class="w-5 h-5 text-slate-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-            <span>Acholi Lane Road, next to Makome Guest House, Pece Division, Gulu Municipality, Gulu, Uganda</span>
-          </li>
-          <li class="flex items-center gap-3">
-            <svg class="w-5 h-5 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-            <span>
-              <a href="tel:+256776244105" class="hover:text-white transition-colors">+256 776 244105</a>
-              <span class="text-slate-600 mx-1.5">/</span>
-              <a href="tel:+256772612758" class="hover:text-white transition-colors">+256 772 612758</a>
-            </span>
-          </li>
-          <li class="flex items-center gap-3">
-            <svg class="w-5 h-5 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-            <a href="mailto:jonakoinvestmentsltd@gmail.com" class="hover:text-white transition-colors">jonakoinvestmentsltd@gmail.com</a>
-          </li>
-        </ul>
+        <h3 class="text-lg font-bold text-white">Jonako Investment Ltd</h3>
+        <p class="text-xs text-slate-400 mt-1 mb-6">Tours, Travel &amp; Vehicle Hire — Gulu, Uganda</p>
+        <dl class="space-y-3 text-sm">
+          <div><dt class="inline font-semibold text-white">Office: </dt><dd class="inline">Acholi Lane Road, next to Makome Guest House, Pece Division, Gulu Municipality, Gulu, Uganda</dd></div>
+          <div><dt class="inline font-semibold text-white">Phone / WhatsApp: </dt><dd class="inline"><a href="tel:+256776244105" class="hover:text-white transition">+256 776 244105</a></dd></div>
+          <div><dt class="inline font-semibold text-white">Email: </dt><dd class="inline"><a href="mailto:jonakoinvestmentsltd@gmail.com" class="hover:text-white transition">jonakoinvestmentsltd@gmail.com</a></dd></div>
+        </dl>
       </div>
-      <div class="md:text-right text-xs text-slate-500 flex flex-col md:items-end justify-between h-full">
+      <div class="md:text-right text-xs text-slate-400">
         <p>&copy; <span id="year"></span> Jonako Investment Ltd. All rights reserved.</p>
-        <p class="mt-2">Gulu, Uganda &bull; Trips Across Uganda</p>
+        <p class="mt-1">Gulu, Uganda — Services Across Uganda</p>
       </div>
     </div>
   </footer>
@@ -526,14 +314,7 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    const startDateInput = document.getElementById('startDate');
-    const now = new Date();
-    const pad = (n) => String(n).padStart(2, '0');
-    const todayLocal = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-    startDateInput.min = todayLocal;
-    startDateInput.value = todayLocal;
-
-    /* HERO SLIDER LOGIC */
+    /* HERO SLIDER */
     const slides = document.querySelectorAll('.hero-slide');
     const dots = document.querySelectorAll('.slider-dot');
     let currentSlide = 0;
@@ -541,131 +322,82 @@
 
     function goToSlide(index) {
       slides.forEach(s => s.classList.remove('active'));
-      dots.forEach(d => {
-        d.classList.remove('w-8', 'bg-white');
-        d.classList.add('w-2', 'bg-white/40');
-      });
+      dots.forEach(d => { d.classList.remove('w-10', 'bg-white'); d.classList.add('w-4', 'bg-white/40'); });
       slides[index].classList.add('active');
-      dots[index].classList.remove('w-2', 'bg-white/40');
-      dots[index].classList.add('w-8', 'bg-white');
+      dots[index].classList.remove('w-4', 'bg-white/40');
+      dots[index].classList.add('w-10', 'bg-white');
       currentSlide = index;
     }
-
     function nextSlide() { goToSlide((currentSlide + 1) % slides.length); }
-    function startSlider() { slideInterval = setInterval(nextSlide, 5000); }
+    function startSlider() { slideInterval = setInterval(nextSlide, 6000); }
     function stopSlider() { clearInterval(slideInterval); }
 
-    dots.forEach((dot, index) => {
-      dot.addEventListener('click', () => { goToSlide(index); stopSlider(); startSlider(); });
-    });
-
+    dots.forEach((dot, index) => { dot.addEventListener('click', () => { goToSlide(index); stopSlider(); startSlider(); }); });
     const heroSection = document.getElementById('hero');
     heroSection.addEventListener('mouseenter', stopSlider);
     heroSection.addEventListener('mouseleave', startSlider);
     startSlider();
 
-    /* FLEET SLIDER LOGIC */
+    /* FLEET SLIDER */
     const slider = document.getElementById('fleetSlider');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
     const vehicleSelect = document.getElementById('vehicleType');
-    const passengersInput = document.getElementById('passengers');
-    const tripAreaInput = document.getElementById('tripArea');
 
     const getScrollAmount = () => {
       const card = slider.firstElementChild;
-      return card ? card.offsetWidth + 20 : 340;
+      return card ? card.offsetWidth + 24 : 340;
     };
 
-    nextBtn.addEventListener('click', () => { slider.scrollBy({ left: getScrollAmount(), behavior: 'smooth' }); });
-    prevBtn.addEventListener('click', () => { slider.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' }); });
+    nextBtn.addEventListener('click', () => slider.scrollBy({ left: getScrollAmount(), behavior: 'smooth' }));
+    prevBtn.addEventListener('click', () => slider.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' }));
 
     const updateButtonStates = () => {
-      const maxScroll = Math.max(0, slider.scrollWidth - slider.clientWidth);
+      const maxScroll = slider.scrollWidth - slider.clientWidth;
       prevBtn.disabled = slider.scrollLeft <= 5;
       nextBtn.disabled = slider.scrollLeft >= maxScroll - 5;
     };
-
-    slider.addEventListener('scroll', updateButtonStates, { passive: true });
+    slider.addEventListener('scroll', updateButtonStates);
     window.addEventListener('resize', updateButtonStates);
     setTimeout(updateButtonStates, 100);
 
-    /* TRIP CARD PRESETS */
-    document.querySelectorAll('.preset-trip-link').forEach((link) => {
-      link.addEventListener('click', () => {
-        const preset = link.getAttribute('data-preset-trip');
-        if (preset) {
-          if (preset.includes('Murchison')) {
-            vehicleSelect.value = '4WD Vans';
-            if (!tripAreaInput.value.trim()) tripAreaInput.value = 'Murchison Falls';
-          } else if (preset.includes('NGO')) {
-            vehicleSelect.value = 'Coasters & Minibuses (15–44 seats)';
-            if (!tripAreaInput.value.trim()) tripAreaInput.value = 'NGO Retreat / Group Trip';
-          } else if (preset.includes('Family')) {
-            vehicleSelect.value = 'SUVs & Family Cars';
-            if (!tripAreaInput.value.trim()) tripAreaInput.value = 'Family Holiday Trip';
-          }
-        }
-      });
-    });
-
-    /* VEHICLE SELECTION LOGIC */
+    /* VEHICLE SELECTION */
     document.querySelectorAll('.select-vehicle-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const chosenVehicle = btn.getAttribute('data-vehicle');
         if (chosenVehicle) {
           vehicleSelect.value = chosenVehicle;
           document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
-
-          vehicleSelect.classList.add('ring-2', 'ring-slate-800', 'border-slate-800');
-          setTimeout(() => {
-            vehicleSelect.classList.remove('ring-2', 'ring-slate-800', 'border-slate-800');
-          }, 800);
+          vehicleSelect.classList.add('ring-2', 'ring-navy', 'border-navy');
+          setTimeout(() => vehicleSelect.classList.remove('ring-2', 'ring-navy', 'border-navy'), 1200);
         }
       });
     });
 
-    /* FORMAT YYYY-MM-DD IN LOCAL TIME */
-    function formatLocalDate(isoDateStr) {
-      if (!isoDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoDateStr)) return 'Not specified';
-      const [y, m, d] = isoDateStr.split('-').map(Number);
-      const localDate = new Date(y, m - 1, d);
-      if (Number.isNaN(localDate.getTime())) return isoDateStr;
-      return localDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-    }
-
-    /* WHATSAPP BOOKING LOGIC */
+    /* WHATSAPP FORM */
     document.getElementById('quoteForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const vehicle = vehicleSelect.value;
-      const paxRaw = parseInt(passengersInput.value, 10);
-      const pax = Number.isFinite(paxRaw) && paxRaw > 0 ? `${paxRaw} passenger(s)` : 'Not specified';
-      const area = tripAreaInput.value.trim() || 'Not specified';
-      const startDate = startDateInput.value;
-      const formattedDate = formatLocalDate(startDate);
-      const rawDays = parseInt(document.getElementById('tripDays').value, 10);
-      const days = Number.isFinite(rawDays) && rawDays > 0 ? rawDays : 1;
+      const area = document.getElementById('tripArea').value.trim() || 'Not specified';
+      const startDate = document.getElementById('startDate').value || 'Not specified';
+      const days = document.getElementById('tripDays').value || '1';
+
+      let formattedDate = startDate;
+      if (startDate !== 'Not specified') {
+        const dateObj = new Date(startDate);
+        formattedDate = dateObj.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      }
 
       const message =
         `Hello Jonako Investment Ltd,\n\n` +
-        `I would like to book a trip now:\n\n` +
+        `I would like to book a trip:\n\n` +
         `• *Vehicle:* ${vehicle}\n` +
-        `• *Passengers:* ${pax}\n` +
-        `• *Trip / Destination:* ${area}\n` +
+        `• *Destination/Route:* ${area}\n` +
         `• *Start Date:* ${formattedDate}\n` +
         `• *Duration:* ${days} day(s)\n\n` +
-        `Please confirm availability and trip details as soon as possible. Thank you.`;
+        `Please confirm availability and rates. Thank you.`;
 
-      const waUrl = `https://wa.me/256776244105?text=${encodeURIComponent(message)}`;
-
-      const fallbackBox = document.getElementById('fallbackBox');
-      const messagePreview = document.getElementById('messagePreview');
-      const directWaLink = document.getElementById('directWaLink');
-      messagePreview.textContent = message;
-      directWaLink.href = waUrl;
-      fallbackBox.classList.remove('hidden');
-
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      window.open(`https://wa.me/256776244105?text=${encodeURIComponent(message)}`, '_blank');
     });
   </script>
 </body>

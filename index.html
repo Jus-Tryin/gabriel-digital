@@ -57,25 +57,32 @@
 <body class="bg-darkBg text-white font-sans antialiased selection:bg-signalBlue selection:text-white">
 
     <!-- Header -->
-    <header class="site-header sticky top-0 z-50 border-b border-borderSubtle">
+    <!-- Added a custom inline style for the teal glow, and restructured the right side -->
+    <header class="site-header sticky top-0 z-50 bg-darkBg/90 backdrop-blur-md border-b border-tealAccent/50 shadow-[0_4px_20px_-5px_rgba(0,204,204,0.3)]">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            
+            <!-- Logo (Far Left) -->
             <a href="index.html" class="flex items-center gap-3 press">
                 <img src="assets/images/logo.png" alt="Gabriel Digital logo" class="h-9 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                 <div class="hidden w-9 h-9 rounded-lg bg-signalBlue items-center justify-center font-black text-lg tracking-tighter shadow-lg shadow-signalBlue/30">GD</div>
                 <span class="font-semibold tracking-tight text-base sm:text-lg">Gabriel Digital</span>
             </a>
 
-            <nav class="hidden md:flex items-center gap-8 text-sm text-gray-300">
-                <a href="services.html" class="hover:text-tealAccent transition-colors">Services</a>
-                <a href="prices.html" class="hover:text-tealAccent transition-colors">Prices</a>
-                <a href="faq.html" class="hover:text-tealAccent transition-colors">FAQs</a>
-            </nav>
+            <!-- Navigation & CTA (Far Right) -->
+            <div class="flex items-center gap-6 md:gap-8">
+                <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm text-gray-300">
+                    <a href="services.html" class="hover:text-tealAccent transition-colors">Services</a>
+                    <a href="prices.html" class="hover:text-tealAccent transition-colors">Prices</a>
+                    <a href="faq.html" class="hover:text-tealAccent transition-colors">FAQs</a>
+                </nav>
 
-            <a href="https://wa.me/256758727445?text=Hi%20Gabriel%2C%20I%20found%20your%20website%20and%20would%20like%20to%20talk."
-               target="_blank" rel="noopener noreferrer"
-               class="press hidden sm:inline-flex items-center px-4 py-2.5 rounded-xl bg-signalBlue text-white text-sm font-semibold shadow-lg shadow-signalBlue/20">
-                Let's Talk
-            </a>
+                <a href="https://wa.me/256758727445?text=Hi%20Gabriel%2C%20I%20found%20your%20website%20and%20would%20like%20to%20talk."
+                   target="_blank" rel="noopener noreferrer"
+                   class="press inline-flex items-center px-4 py-2.5 rounded-xl bg-signalBlue text-white text-sm font-semibold shadow-lg shadow-signalBlue/20">
+                    Let's Talk
+                </a>
+            </div>
+
         </div>
     </header>
 
@@ -104,7 +111,7 @@
                         Start Your Project
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </a>
-                    <a href="index.html#portfolio"
+                    <a href="#portfolio"
                        class="press w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl bg-cardBg border border-borderSubtle text-white font-medium hover:bg-white/5 transition-colors">
                         View Portfolio
                     </a>
@@ -234,13 +241,8 @@
     </section>
 
     <!-- Footer -->
+    <!-- Simplified for the home page as requested, relying on the strong top header -->
     <footer class="site-footer py-8 px-6 bg-black text-center text-sm text-gray-500 border-t border-borderSubtle">
-        <p class="mb-3">
-            <a href="index.html" class="underline hover:text-white transition-colors">Home</a> &nbsp;|&nbsp; 
-            <a href="services.html" class="underline hover:text-white transition-colors">Services</a> &nbsp;|&nbsp; 
-            <a href="prices.html" class="underline hover:text-white transition-colors">Prices</a> &nbsp;|&nbsp; 
-            <a href="faq.html" class="underline hover:text-white transition-colors">FAQs</a>
-        </p>
         <p>&copy; 2026 Gabriel Digital. All rights reserved. Gulu, Uganda.</p>
     </footer>
 

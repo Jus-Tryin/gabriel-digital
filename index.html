@@ -12,13 +12,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="google-site-verification" content="aDeyVqDViCgB5sl3jQMiW6i92HucJ3pqQEuBRbUVyv0" />
     
-    <title>Gabriel Digital | Web Designer & Developer in Gulu, Uganda</title>
-    <meta name="description" content="Gabriel Digital builds high-converting landing pages, business websites, and web applications in Gulu, Uganda. Get more customers online.">
+    <!-- SEO & OpenGraph -->
+    <title>Gabriel Digital | Web Designer in Gulu, Uganda</title>
+    <meta name="description" content="I build high-converting, mobile-first websites with WhatsApp built in for businesses in Gulu, Uganda. Get found online and scale your brand.">
     <link rel="canonical" href="https://gabriel-digital.pages.dev/">
     
-    <!-- OpenGraph -->
-    <meta property="og:title" content="Gabriel Digital | Web Designer & Developer">
-    <meta property="og:description" content="High-converting landing pages, business sites, and web apps designed to scale your brand in Gulu, Uganda.">
+    <meta property="og:title" content="Gabriel Digital | Web Designer in Gulu">
+    <meta property="og:description" content="High-converting, mobile-first websites for Gulu businesses.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://gabriel-digital.pages.dev/">
     <meta property="og:image" content="https://gabriel-digital.pages.dev/assets/images/og-image.jpg">
@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="css/tailwind.css">
     <link rel="stylesheet" href="css/styles.css">
 
+    <!-- Local SEO Schema -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -50,18 +51,12 @@
     </script>
 
     <style>
-        /* Mobile Native & Emil Polish */
-        html {
-            -webkit-tap-highlight-color: transparent;
-            -webkit-text-size-adjust: 100%;
-            overscroll-behavior: none;
-        }
+        /* Mobile Native & Polish */
+        html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
         body { height: 100dvh; }
-        button, a, [role="button"] {
-            touch-action: manipulation;
-            user-select: none;
-            -webkit-user-select: none;
-        }
+        button, a, [role="button"] { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+        
+        /* Press Feedback */
         .press { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
         .press:active { transform: scale(0.97); }
 
@@ -77,41 +72,42 @@
             @keyframes fade { from { opacity: 0; } }
         }
 
-        /* Drawer */
+        /* Teal Glowing Drawer */
         #mobile-drawer {
+            background: linear-gradient(180deg, #041218 0%, #050B14 100%);
+            border-left: 1px solid rgba(0, 204, 204, 0.3);
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8);
             transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1), opacity 300ms ease;
             transform: translateX(100%); opacity: 0; pointer-events: none;
         }
         #mobile-drawer.open { transform: translateX(0); opacity: 1; pointer-events: auto; }
-        #drawer-overlay {
-            transition: opacity 300ms ease; opacity: 0; pointer-events: none;
-        }
+        
+        #drawer-overlay { transition: opacity 300ms ease; opacity: 0; pointer-events: none; }
         #drawer-overlay.open { opacity: 1; pointer-events: auto; }
     </style>
 </head>
-<body class="bg-darkBg text-white font-sans antialiased relative overflow-x-hidden">
+<body class="bg-[#050505] text-white font-sans antialiased relative overflow-x-hidden">
 
     <!-- Header -->
-    <header class="sticky top-0 z-40 bg-darkBg/90 backdrop-blur-md border-b border-tealAccent/30 shadow-[0_4px_30px_-10px_rgba(0,204,204,0.15)]">
+    <header class="sticky top-0 z-40 bg-[#050505]/90 backdrop-blur-md border-b border-tealAccent/20 shadow-[0_4px_30px_-10px_rgba(0,204,204,0.15)]">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
             <a href="index.html" class="flex items-center gap-3 press">
-                <img src="assets/images/logo.png" alt="Gabriel Digital logo" class="h-9 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="hidden w-9 h-9 rounded-lg bg-signalBlue items-center justify-center font-black text-lg tracking-tighter shadow-lg shadow-signalBlue/30">GD</div>
-                <span class="font-semibold tracking-tight text-base sm:text-lg">Gabriel Digital</span>
+                <img src="assets/images/logo.png" alt="Gabriel Digital logo" class="h-8 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="hidden w-8 h-8 rounded-lg bg-signalBlue items-center justify-center font-black text-sm tracking-tighter shadow-lg shadow-signalBlue/30">GD</div>
+                <span class="font-semibold tracking-tight text-base">Gabriel Digital</span>
             </a>
             
-            <!-- Universal Menu Button -->
             <button id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer" class="press p-2 text-gray-300 hover:text-tealAccent transition-colors">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
         </div>
     </header>
 
-    <!-- Drawer Menu & Overlay -->
-    <div id="drawer-overlay" class="fixed inset-0 bg-black/60 z-40 backdrop-blur-sm" onclick="toggleMenu(false)"></div>
-    <div id="mobile-drawer" class="fixed top-0 right-0 h-full w-72 max-w-[85vw] bg-cardBg border-l border-borderSubtle z-50 shadow-2xl p-6 flex flex-col" aria-hidden="true">
+    <!-- Teal Drawer Menu -->
+    <div id="drawer-overlay" class="fixed inset-0 bg-black/70 z-40 backdrop-blur-sm" onclick="toggleMenu(false)"></div>
+    <div id="mobile-drawer" class="fixed top-0 right-0 h-full w-72 max-w-[85vw] z-50 p-6 flex flex-col" aria-hidden="true">
         <div class="flex justify-end mb-8">
-            <button id="close-menu-btn" aria-label="Close navigation menu" class="press p-2 text-gray-400 hover:text-white">
+            <button id="close-menu-btn" aria-label="Close menu" class="press p-2 text-gray-400 hover:text-white">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
         </div>
@@ -121,117 +117,101 @@
             <a href="prices.html" class="text-gray-300 hover:text-tealAccent transition-colors drawer-link">Prices</a>
             <a href="faq.html" class="text-gray-300 hover:text-tealAccent transition-colors drawer-link">FAQs</a>
         </nav>
-        <div class="mt-auto pt-6 border-t border-borderSubtle">
-            <a href="https://wa.me/256758727445" target="_blank" class="press block w-full text-center py-3 rounded-xl bg-signalBlue text-white font-bold text-sm">Let's Talk</a>
+        <div class="mt-auto pt-6 border-t border-tealAccent/20">
+            <a href="https://wa.me/256758727445" target="_blank" class="press block w-full text-center py-3 rounded-xl bg-tealAccent text-black font-bold text-sm">Let's Talk</a>
         </div>
     </div>
 
     <!-- Hero -->
-    <section class="relative pt-16 pb-20 md:pt-28 md:pb-28 px-6">
-        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-signalBlue/10 blur-[120px] pointer-events-none rounded-full"></div>
-        <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center relative z-10">
-            <div class="md:col-span-7 text-center md:text-left stagger">
-                <h1 class="display text-4xl sm:text-5xl md:text-6xl font-black mb-6" style="--delay: 0ms;">
-                    Websites that bring businesses <br class="hidden md:block">
-                    <span class="text-tealAccent">more</span>
-                    <span class="text-signalBlue">customers.</span>
-                </h1>
-                <p class="text-base sm:text-lg text-gray-400 mb-8 leading-relaxed max-w-xl mx-auto md:mx-0" style="--delay: 120ms;">
-                    I'm Gabriel, a web designer in Gulu, Uganda. I build high-converting landing pages, business sites, and web apps.
-                </p>
-                <div class="flex flex-col sm:flex-row items-center md:items-start justify-center md:justify-start gap-4" style="--delay: 240ms;">
-                    <a href="https://wa.me/256758727445?text=Hi%20Gabriel%2C%20I%20would%20like%20to%20start%20a%20website%20project."
-                       target="_blank" rel="noopener noreferrer"
-                       class="press w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-tealAccent text-black font-bold shadow-xl shadow-tealAccent/20">
-                        Start Your Project
-                    </a>
-                    <a href="#portfolio" class="press w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl bg-cardBg border border-borderSubtle text-white font-medium hover:bg-white/5 transition-colors">
-                        View Portfolio
-                    </a>
+    <section class="relative pt-20 pb-24 md:pt-32 md:pb-32 px-6">
+        <!-- Subtle Background Glow -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-signalBlue/10 blur-[120px] pointer-events-none rounded-full"></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10 stagger">
+            <!-- Profile Avatar -->
+            <div class="flex justify-center mb-8" style="--delay: 0ms;">
+                <div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-tealAccent/30 shadow-xl shadow-tealAccent/10">
+                    <img src="assets/images/profile.jpg" alt="Gabriel, Web Designer" class="w-full h-full object-cover">
                 </div>
             </div>
-            <div class="md:col-span-5 flex justify-center stagger">
-                <div class="tile relative w-64 h-64 md:w-80 md:h-80 rounded-2xl bg-cardBg border border-borderSubtle shadow-2xl overflow-hidden cursor-pointer" 
-                     style="--delay: 360ms;"
-                     onclick="openLightbox('assets/images/profile.jpg', 'Gabriel — Professional Web Designer')">
-                    <img src="assets/images/profile.jpg" alt="Portrait of Gabriel, Web Designer" class="w-full h-full object-cover">
-                </div>
+            
+            <h1 class="display text-4xl sm:text-5xl md:text-7xl font-black mb-6 leading-[1.1] tracking-tight" style="--delay: 120ms;">
+                Your business deserves to be <span class="text-tealAccent">found online.</span>
+            </h1>
+            
+            <p class="text-base sm:text-lg text-gray-400 mb-10 leading-relaxed max-w-2xl mx-auto" style="--delay: 240ms;">
+                Hi, I'm Gabriel. I build fast, mobile-first websites with WhatsApp built in. Without digital visibility, you're losing customers to competitors. I fix that with clean, high-converting web solutions designed specifically for businesses in Gulu and across Uganda.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4" style="--delay: 360ms;">
+                <a href="https://wa.me/256758727445?text=Hi%20Gabriel%2C%20I%20would%20like%20to%20start%20a%20website%20project."
+                   target="_blank" rel="noopener noreferrer"
+                   class="press w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl bg-tealAccent text-black font-bold text-lg shadow-xl shadow-tealAccent/20 hover:bg-[#00E5E5] transition-colors">
+                    Start Your Project
+                </a>
+                <a href="#portfolio" class="press w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl bg-[#111] border border-white/10 text-white font-medium text-lg hover:bg-white/5 transition-colors">
+                    View Portfolio
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Services (Tightened Cards) -->
-    <section id="services" class="py-16 md:py-20 px-6 border-t border-borderSubtle">
+    <!-- Portfolio (2 per row mobile, 3 per row desktop) -->
+    <section id="portfolio" class="py-20 md:py-28 px-6 border-t border-white/5">
         <div class="max-w-6xl mx-auto">
-            <div class="section-head text-center max-w-2xl mx-auto mb-12">
-                <h2 class="text-3xl md:text-4xl font-black mb-3">Core Services</h2>
-                <p class="text-gray-400 text-sm">Three specialized solutions built to bring your business more customers.</p>
-            </div>
-            <div class="grid md:grid-cols-3 gap-5">
-                <div class="card-lift p-5 rounded-2xl bg-cardBg border border-borderSubtle">
-                    <h3 class="text-lg font-bold mb-2">Landing Pages</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">High-impact single pages optimized for fast user action.</p>
-                </div>
-                <div class="card-lift p-5 rounded-2xl bg-cardBg border border-borderSubtle">
-                    <h3 class="text-lg font-bold mb-2">Business Sites</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">Multi-page corporate sites establishing deep credibility.</p>
-                </div>
-                <div class="card-lift p-5 rounded-2xl bg-cardBg border border-borderSubtle">
-                    <h3 class="text-lg font-bold mb-2">Web Apps</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">Dynamic systems with ordering flows and admin consoles.</p>
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-black mb-2">Selected Work</h2>
+                    <p class="text-gray-400 text-sm">Tap any preview to expand full-screen.</p>
                 </div>
             </div>
-            <div class="text-center mt-8">
-                <a href="services.html" class="press inline-flex items-center gap-2 text-tealAccent font-bold text-sm hover:text-white transition-colors">Explore all services &rarr;</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Portfolio (Tightened Cards) -->
-    <section id="portfolio" class="py-16 md:py-20 px-6 border-t border-borderSubtle">
-        <div class="max-w-6xl mx-auto">
-            <div class="section-head text-center max-w-2xl mx-auto mb-12">
-                <h2 class="text-3xl md:text-4xl font-black mb-3">Portfolio Showcase</h2>
-                <p class="text-gray-400 text-sm">Tap any preview to expand full-screen.</p>
-            </div>
-            <div class="grid md:grid-cols-3 gap-5">
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
                 <!-- DStyleHub -->
-                <div class="card-lift p-5 rounded-2xl bg-cardBg border border-borderSubtle flex flex-col justify-between shadow-sm">
+                <div class="card-lift p-4 rounded-2xl bg-[#111] border border-white/5 flex flex-col justify-between group">
                     <div>
-                        <div class="tile h-36 rounded-xl bg-black mb-4 overflow-hidden cursor-pointer" onclick="openLightbox('assets/images/DstyleHUB.jpg', 'DStyleHub Store & Admin Portal')">
-                            <img src="assets/images/DstyleHUB.jpg" alt="DStyleHub preview" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <div class="w-full aspect-square rounded-xl bg-black mb-4 overflow-hidden cursor-pointer" onclick="openLightbox('assets/images/DstyleHUB.jpg', 'DStyleHub Store & Admin Portal')">
+                            <img src="assets/images/DstyleHUB.jpg" alt="DStyleHub preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                         </div>
-                        <h3 class="text-lg font-bold mb-1">DStyleHub Store</h3>
-                        <p class="text-gray-400 text-sm mb-4">Full e-commerce build with admin console.</p>
+                        <h3 class="text-sm md:text-base font-bold mb-1">DStyleHub Store</h3>
+                        <p class="text-gray-500 text-xs mb-3">E-commerce Build</p>
                     </div>
-                    <div class="pt-3 border-t border-borderSubtle">
-                        <a href="https://dstylhub.vercel.app/" target="_blank" rel="noopener noreferrer" class="press text-sm font-bold text-tealAccent hover:text-white transition-colors">View Live &rarr;</a>
+                    <div class="pt-3 border-t border-white/5">
+                        <a href="https://dstylhub.vercel.app/" target="_blank" rel="noopener noreferrer" class="press text-xs md:text-sm font-bold text-tealAccent hover:text-white transition-colors flex items-center justify-between">
+                            View Live <span class="text-lg leading-none">&rarr;</span>
+                        </a>
                     </div>
                 </div>
+
                 <!-- Kick Snacks -->
-                <div class="card-lift p-5 rounded-2xl bg-cardBg border border-borderSubtle flex flex-col justify-between shadow-sm">
+                <div class="card-lift p-4 rounded-2xl bg-[#111] border border-white/5 flex flex-col justify-between group">
                     <div>
-                        <div class="tile h-36 rounded-xl bg-black mb-4 overflow-hidden cursor-pointer" onclick="openLightbox('assets/images/Kicksnack.jpg', 'Kick Snacks Landing Page')">
-                            <img src="assets/images/Kicksnack.jpg" alt="Kick Snacks preview" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <div class="w-full aspect-square rounded-xl bg-black mb-4 overflow-hidden cursor-pointer" onclick="openLightbox('assets/images/Kicksnack.jpg', 'Kick Snacks Landing Page')">
+                            <img src="assets/images/Kicksnack.jpg" alt="Kick Snacks preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                         </div>
-                        <h3 class="text-lg font-bold mb-1">Kick Snacks</h3>
-                        <p class="text-gray-400 text-sm mb-4">Vibrant product showcase for FMCG goods.</p>
+                        <h3 class="text-sm md:text-base font-bold mb-1">Kick Snacks</h3>
+                        <p class="text-gray-500 text-xs mb-3">Landing Page</p>
                     </div>
-                    <div class="pt-3 border-t border-borderSubtle">
-                        <a href="https://project-pxy5j.vercel.app/" target="_blank" rel="noopener noreferrer" class="press text-sm font-bold text-tealAccent hover:text-white transition-colors">View Live &rarr;</a>
+                    <div class="pt-3 border-t border-white/5">
+                        <a href="https://project-pxy5j.vercel.app/" target="_blank" rel="noopener noreferrer" class="press text-xs md:text-sm font-bold text-tealAccent hover:text-white transition-colors flex items-center justify-between">
+                            View Live <span class="text-lg leading-none">&rarr;</span>
+                        </a>
                     </div>
                 </div>
+
                 <!-- Laker Angel -->
-                <div class="card-lift p-5 rounded-2xl bg-cardBg border border-borderSubtle flex flex-col justify-between shadow-sm">
+                <div class="card-lift p-4 rounded-2xl bg-[#111] border border-white/5 flex flex-col justify-between group col-span-2 md:col-span-1">
                     <div>
-                        <div class="tile h-36 rounded-xl bg-black mb-4 overflow-hidden cursor-pointer" onclick="openLightbox('assets/images/LakerAngel.jpg', 'Laker Angel Portfolio')">
-                            <img src="assets/images/LakerAngel.jpg" alt="Laker Angel preview" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <div class="w-full aspect-square md:aspect-square rounded-xl bg-black mb-4 overflow-hidden cursor-pointer" onclick="openLightbox('assets/images/LakerAngel.jpg', 'Laker Angel Portfolio')">
+                            <img src="assets/images/LakerAngel.jpg" alt="Laker Angel preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                         </div>
-                        <h3 class="text-lg font-bold mb-1">Laker Angel</h3>
-                        <p class="text-gray-400 text-sm mb-4">Multi-tab personal portfolio.</p>
+                        <h3 class="text-sm md:text-base font-bold mb-1">Laker Angel</h3>
+                        <p class="text-gray-500 text-xs mb-3">Personal Brand</p>
                     </div>
-                    <div class="pt-3 border-t border-borderSubtle">
-                        <a href="https://jus-tryin.github.io/AngelLaker-Portfolio/" target="_blank" rel="noopener noreferrer" class="press text-sm font-bold text-tealAccent hover:text-white transition-colors">View Live &rarr;</a>
+                    <div class="pt-3 border-t border-white/5">
+                        <a href="https://jus-tryin.github.io/AngelLaker-Portfolio/" target="_blank" rel="noopener noreferrer" class="press text-xs md:text-sm font-bold text-tealAccent hover:text-white transition-colors flex items-center justify-between">
+                            View Live <span class="text-lg leading-none">&rarr;</span>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -239,19 +219,19 @@
     </section>
 
     <!-- Footer -->
-    <footer class="py-8 px-6 bg-black text-center text-sm text-gray-500 border-t border-borderSubtle">
+    <footer class="py-10 px-6 bg-black text-center text-sm text-gray-500 border-t border-white/5">
         <p>&copy; 2026 Gabriel Digital. All rights reserved. Gulu, Uganda.</p>
     </footer>
 
     <!-- Bulletproof Lightbox -->
-    <div id="lightboxModal" class="fixed inset-0 z-[60] bg-black/95 hidden flex-col items-center justify-center" onclick="if(event.target === this) closeLightbox()">
+    <div id="lightboxModal" class="fixed inset-0 z-[60] bg-black/95 backdrop-blur-sm hidden flex-col items-center justify-center" onclick="if(event.target === this) closeLightbox()">
         <button onclick="closeLightbox()" aria-label="Close preview" class="absolute top-6 right-6 text-white text-4xl font-light hover:text-tealAccent transition-colors">&times;</button>
         <img id="lightboxImg" src="" alt="Full screen preview" class="max-w-[95vw] max-h-[85vh] object-contain rounded-lg shadow-2xl">
         <p id="lightboxCaption" class="text-white text-sm font-medium mt-4 px-4 text-center"></p>
     </div>
 
     <script>
-        // Drawer Menu Logic
+        // Drawer Menu
         const menuBtn = document.getElementById('menu-btn');
         const closeBtn = document.getElementById('close-menu-btn');
         const drawer = document.getElementById('mobile-drawer');
@@ -277,14 +257,9 @@
         menuBtn.addEventListener('click', () => toggleMenu(true));
         closeBtn.addEventListener('click', () => toggleMenu(false));
         drawerLinks.forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('open')) toggleMenu(false); });
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && drawer.classList.contains('open')) {
-                toggleMenu(false);
-            }
-        });
-
-        // Lightbox Logic
+        // Lightbox
         function openLightbox(src, caption) {
             const modal = document.getElementById('lightboxModal');
             document.getElementById('lightboxImg').src = src;

@@ -9,319 +9,149 @@
       gtag('config', 'G-TGG7RDWVL1');
     </script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-    <meta name="google-site-verification" content="aDeyVqDViCgB5sl3jQMiW6i92HucJ3pqQEuBRbUVyv0" />
-    
-    <title>Our Services | Web Design & Digital Visibility | Gabriel Digital</title>
-    <meta name="description" content="Everything your business needs to be found online. Websites, Google Maps setup, digital menus, and ongoing care plans in Gulu, Uganda.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Services | Gabriel Digital</title>
+    <meta name="description" content="Websites, Google Maps setup, digital menus, and ongoing care plans in Gulu, Uganda.">
     <link rel="canonical" href="https://gabriel-digital.pages.dev/services.html">
-    <meta name="author" content="Gabriel Digital">
-
-    <meta property="og:title" content="Our Services | Gabriel Digital">
-    <meta property="og:description" content="Everything your business needs to be found online. Websites, Maps, Menus, and Care Plans.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://gabriel-digital.pages.dev/services.html">
-    <meta property="og:image" content="https://gabriel-digital.pages.dev/assets/images/og-image.jpg">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Our Services | Gabriel Digital">
-    <meta name="twitter:description" content="Everything your business needs to be found online.">
-    <meta name="twitter:image" content="https://gabriel-digital.pages.dev/assets/images/og-image.jpg">
-
-    <meta name="theme-color" content="#000000">
-    <meta name="color-scheme" content="dark">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
     
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
     <link rel="stylesheet" href="css/tailwind.css">
     <link rel="stylesheet" href="css/styles.css">
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": "Services",
-      "url": "https://gabriel-digital.pages.dev/services.html",
-      "description": "Websites, visibility boosts, and care plans for businesses in Uganda.",
-      "isPartOf": {
-        "@type": "WebSite",
-        "name": "Gabriel Digital",
-        "url": "https://gabriel-digital.pages.dev/"
-      }
-    }
-    </script>
+    <style>
+        .site-header { position: sticky; top: 0; z-index: 40; background: rgba(5, 5, 5, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0, 204, 204, 0.2); padding-top: env(safe-area-inset-top, 0px); }
+        .header-container { display: flex !important; justify-content: space-between !important; align-items: center !important; height: 64px; max-width: 72rem; margin: 0 auto; padding: 0 24px; width: 100%; }
+        .header-logo { height: 32px !important; width: auto !important; max-width: 100px !important; }
+        .menu-button { display: inline-flex !important; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: white; font-size: 14px; font-weight: 600; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; transition: all 0.2s; }
+        .menu-button:active { transform: scale(0.95); background: rgba(255,255,255,0.2); }
+        #mobile-drawer { position: fixed !important; top: 0 !important; right: 0 !important; height: 100dvh !important; width: 280px !important; z-index: 100 !important; background: linear-gradient(180deg, #041218 0%, #050B14 100%) !important; border-left: 1px solid rgba(0, 204, 204, 0.4) !important; transform: translateX(100%) !important; transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1) !important; padding: 24px !important; display: flex !important; flex-direction: column !important; box-shadow: -10px 0 40px rgba(0,0,0,0.9) !important; }
+        #mobile-drawer.open { transform: translateX(0) !important; }
+        #drawer-overlay { position: fixed !important; inset: 0 !important; background: rgba(0,0,0,0.8) !important; z-index: 90 !important; opacity: 0; pointer-events: none; transition: opacity 300ms ease !important; backdrop-filter: blur(4px) !important; }
+        #drawer-overlay.open { opacity: 1; pointer-events: auto; }
+    </style>
 </head>
-<body class="bg-darkBg text-white font-sans antialiased selection:bg-signalBlue selection:text-white">
+<body class="bg-[#050505] text-white font-sans antialiased relative overflow-x-hidden">
 
     <!-- Header -->
-    <header class="site-header sticky top-0 z-50 border-b border-borderSubtle">
-        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-3 press">
-                <img src="assets/images/logo.png" alt="Gabriel Digital logo" class="h-9 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="hidden w-9 h-9 rounded-lg bg-signalBlue items-center justify-center font-black text-lg tracking-tighter shadow-lg shadow-signalBlue/30">GD</div>
-                <span class="font-semibold tracking-tight text-base sm:text-lg">Gabriel Digital</span>
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: white;">
+                <img src="assets/images/logo.png" alt="GD Logo" class="header-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="hidden w-8 h-8 rounded-lg bg-signalBlue items-center justify-center font-black text-sm">GD</div>
+                <span style="font-weight: 600; font-size: 16px;">Gabriel Digital</span>
             </a>
-
-            <nav class="hidden md:flex items-center gap-8 text-sm text-gray-300">
-                <a href="services.html" class="text-tealAccent font-medium transition-colors">Services</a>
-                <a href="prices.html" class="hover:text-tealAccent transition-colors">Prices</a>
-                <a href="faq.html" class="hover:text-tealAccent transition-colors">FAQs</a>
-            </nav>
-
-            <a href="https://wa.me/256758727445?text=Hi%20Gabriel%2C%20I%20found%20your%20website%20and%20would%20like%20to%20talk."
-               target="_blank" rel="noopener noreferrer"
-               class="press hidden sm:inline-flex items-center px-4 py-2.5 rounded-xl bg-signalBlue text-white text-sm font-semibold shadow-lg shadow-signalBlue/20">
-                Let's Talk
-            </a>
+            <button id="menu-btn" class="menu-button" aria-label="Open menu">Menu <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         </div>
     </header>
 
-    <!-- Hero -->
-    <section class="relative pt-16 pb-16 md:pt-24 md:pb-20 px-6 overflow-hidden">
-        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-signalBlue/10 blur-[120px] pointer-events-none rounded-full"></div>
-        <div class="max-w-3xl mx-auto text-center relative z-10">
-            <span class="text-xs font-mono uppercase tracking-widest text-tealAccent block mb-3">Our Services</span>
-            <h1 class="display text-4xl sm:text-5xl md:text-6xl font-black mb-6">
-                Everything your business needs to be <span class="text-tealAccent">found online.</span>
-            </h1>
-            <p class="text-base sm:text-lg text-gray-400 mb-8 leading-relaxed max-w-xl mx-auto">
-                From high-converting websites to Google Maps setup and digital menus. Mobile-first solutions with WhatsApp built in, designed for businesses in Gulu and across Uganda.
-            </p>
+    <!-- Drawer -->
+    <div id="drawer-overlay" onclick="toggleMenu(false)"></div>
+    <div id="mobile-drawer">
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 32px;">
+            <button id="close-menu-btn" aria-label="Close menu" style="padding: 8px; color: #9ca3af; background: none; border: none;"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
         </div>
+        <nav style="display: flex; flex-direction: column; gap: 24px; font-size: 18px; font-weight: 500;">
+            <a href="index.html" class="text-gray-300 hover:text-tealAccent drawer-link" style="text-decoration: none;">Home</a>
+            <a href="services.html" class="text-tealAccent drawer-link" style="text-decoration: none;">Services</a>
+            <a href="prices.html" class="text-gray-300 hover:text-tealAccent drawer-link" style="text-decoration: none;">Prices</a>
+            <a href="faq.html" class="text-gray-300 hover:text-tealAccent drawer-link" style="text-decoration: none;">FAQs</a>
+        </nav>
+        <div style="margin-top: auto; padding-top: 24px; border-top: 1px solid rgba(0,204,204,0.2);">
+            <a href="https://wa.me/256758727445" target="_blank" style="display: block; width: 100%; text-align: center; padding: 12px; border-radius: 12px; background: #0055FF; color: white; font-weight: bold; font-size: 14px; text-decoration: none;">Let's Talk</a>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="pt-20 pb-16 px-6 text-center">
+        <h1 class="display text-4xl sm:text-5xl md:text-6xl font-black mb-4">Services built for <span class="text-tealAccent">visibility.</span></h1>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto">From full websites to simple QR menus, here is how we help you get found, chosen, and paid.</p>
     </section>
 
     <!-- Core Websites -->
-    <section id="websites" class="py-20 md:py-24 px-6 border-t border-borderSubtle">
+    <section class="py-12 px-6 border-t border-white/5">
         <div class="max-w-6xl mx-auto">
-            <div class="section-head text-center max-w-2xl mx-auto mb-14">
-                <span class="text-xs font-mono uppercase tracking-widest text-tealAccent block mb-2">Websites</span>
-                <h2 class="h2-tight text-3xl md:text-4xl font-black mb-4">Mobile-first, with WhatsApp built in</h2>
-                <p class="text-gray-400 text-base">Three tiers to get you found, chosen, and paid.</p>
-            </div>
-
-            <div class="bg-cardBg border border-borderSubtle rounded-3xl p-6 md:p-10 shadow-2xl mb-12">
-                <div class="space-y-4">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between p-4 rounded-2xl hover:bg-white/5 transition-colors border-b border-borderSubtle pb-6 last:border-0 last:pb-0">
-                        <div class="flex items-center gap-4 mb-2 md:mb-0">
-                            <span class="inline-flex px-4 py-1.5 rounded-full bg-signalBlue text-white text-sm font-bold tracking-wide">Launch</span>
-                            <h3 class="text-xl font-bold">One-page website</h3>
-                        </div>
-                        <span class="text-xs font-mono uppercase tracking-widest text-tealAccent font-bold">Get Found.</span>
-                    </div>
-                    <div class="flex flex-col md:flex-row md:items-center justify-between p-4 rounded-2xl hover:bg-white/5 transition-colors border-b border-borderSubtle pb-6 last:border-0 last:pb-0">
-                        <div class="flex items-center gap-4 mb-2 md:mb-0">
-                            <span class="inline-flex px-4 py-1.5 rounded-full bg-signalBlue text-white text-sm font-bold tracking-wide">Grow</span>
-                            <h3 class="text-xl font-bold">Business website, up to 5 pages</h3>
-                        </div>
-                        <span class="text-xs font-mono uppercase tracking-widest text-tealAccent font-bold">Get Chosen.</span>
-                    </div>
-                    <div class="flex flex-col md:flex-row md:items-center justify-between p-4 rounded-2xl hover:bg-white/5 transition-colors">
-                        <div class="flex items-center gap-4 mb-2 md:mb-0">
-                            <span class="inline-flex px-4 py-1.5 rounded-full bg-signalBlue text-white text-sm font-bold tracking-wide">Scale</span>
-                            <h3 class="text-xl font-bold">Online shop with Mobile Money</h3>
-                        </div>
-                        <span class="text-xs font-mono uppercase tracking-widest text-tealAccent font-bold">Get Paid.</span>
-                    </div>
+            <h2 class="text-2xl font-bold mb-6">Website Packages</h2>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="p-6 rounded-2xl bg-[#0a1128] border border-blue-900/30">
+                    <h3 class="text-xl font-bold mb-1">Launch</h3>
+                    <p class="text-xs text-tealAccent font-mono mb-3 uppercase">Get Found</p>
+                    <p class="text-gray-300 text-sm">One-page website, WhatsApp buttons, basic SEO.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-[#0a1128] border border-blue-900/30">
+                    <h3 class="text-xl font-bold mb-1">Grow</h3>
+                    <p class="text-xs text-tealAccent font-mono mb-3 uppercase">Get Chosen</p>
+                    <p class="text-gray-300 text-sm">Up to 5 pages, contact forms, Local SEO.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-[#0a1128] border border-blue-900/30">
+                    <h3 class="text-xl font-bold mb-1">Scale</h3>
+                    <p class="text-xs text-tealAccent font-mono mb-3 uppercase">Get Paid</p>
+                    <p class="text-gray-300 text-sm">Online shop, Mobile Money, admin dashboard.</p>
                 </div>
             </div>
-
-            <div class="text-center">
-                <a href="prices.html" class="press inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-cardBg border border-borderSubtle text-white font-medium hover:bg-white/5 transition-colors">
-                    View detailed pricing & features &rarr;
-                </a>
+            <div class="mt-6">
+                <a href="prices.html" class="text-sm font-bold text-tealAccent hover:text-white transition-colors" style="text-decoration: none;">View detailed pricing &rarr;</a>
             </div>
         </div>
     </section>
 
     <!-- Visibility Boosts -->
-    <section id="boosts" class="py-20 md:py-24 px-6 border-t border-borderSubtle relative overflow-hidden">
-        <div class="absolute bottom-0 right-0 w-96 h-96 bg-tealAccent/5 blur-[120px] pointer-events-none rounded-full"></div>
-        
-        <div class="max-w-6xl mx-auto relative z-10">
-            <div class="section-head text-center max-w-2xl mx-auto mb-14">
-                <span class="text-xs font-mono uppercase tracking-widest text-tealAccent block mb-2">Visibility Boosts</span>
-                <h2 class="h2-tight text-3xl md:text-4xl font-black mb-4">Quick services, fixed scope</h2>
-                <p class="text-gray-400 text-base">Small, fast services that help local businesses get found, trusted and ordered.</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-6">
-                <!-- Maps Boost -->
-                <div class="card-lift p-8 rounded-2xl bg-cardBg border border-borderSubtle flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="flex items-center gap-3">
-                                <span class="w-2 h-2 rounded-full bg-tealAccent"></span>
-                                <h3 class="text-xl font-bold">Maps Boost</h3>
-                            </div>
-                            <span class="text-xs font-mono uppercase tracking-widest text-tealAccent font-bold">Get Found.</span>
-                        </div>
-                        <p class="text-gray-400 text-base leading-relaxed mb-4">Google Business Profile set up and optimised. Claimed or created, with description, categories, services, links, up to 10 photos, and a handover guide.</p>
-                        <ul class="text-sm text-gray-300 mb-6 space-y-2">
-                            <li class="flex items-start gap-2"><span class="text-signalBlue mt-0.5">&bull;</span> Delivery: 1 to 3 days*</li>
-                            <li class="flex items-start gap-2"><span class="text-signalBlue mt-0.5">&bull;</span> 1 round of changes included</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <div class="flex items-baseline gap-3 mb-4">
-                            <span class="text-gray-500 line-through text-lg">UGX 80,000</span>
-                            <span class="text-2xl font-black text-white">UGX 50,000</span>
-                        </div>
-                        <a href="https://wa.me/256758727445?text=Hi%20Gabriel%2C%20I%20am%20interested%20in%20the%20Maps%20Boost%20service." target="_blank" rel="noopener noreferrer" class="press block w-full py-3 rounded-xl bg-signalBlue/10 text-signalBlue text-center font-bold hover:bg-signalBlue hover:text-white transition-colors">
-                            Book Maps Boost
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Review Boost -->
-                <div class="card-lift p-8 rounded-2xl bg-cardBg border border-borderSubtle flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="flex items-center gap-3">
-                                <span class="w-2 h-2 rounded-full bg-signalBlue"></span>
-                                <h3 class="text-xl font-bold">Review Boost</h3>
-                            </div>
-                            <span class="text-xs font-mono uppercase tracking-widest text-tealAccent font-bold">Get Trusted.</span>
-                        </div>
-                        <p class="text-gray-400 text-base leading-relaxed mb-4">Review link, QR code and print-ready A5 card, plus message templates. Tested on two phones.</p>
-                        <ul class="text-sm text-gray-300 mb-6 space-y-2">
-                            <li class="flex items-start gap-2"><span class="text-signalBlue mt-0.5">&bull;</span> Delivery: 1 day</li>
-                            <li class="flex items-start gap-2"><span class="text-signalBlue mt-0.5">&bull;</span> 1 round of changes included</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <div class="flex items-baseline gap-3 mb-4">
-                            <span class="text-gray-500 line-through text-lg">UGX 50,000</span>
-                            <span class="text-2xl font-black text-white">UGX 30,000</span>
-                        </div>
-                        <a href="https://wa.me/256758727445?text=Hi%20Gabriel%2C%20I%20am%20interested%20in%20the%20Review%20Boost%20service." target="_blank" rel="noopener noreferrer" class="press block w-full py-3 rounded-xl bg-signalBlue/10 text-signalBlue text-center font-bold hover:bg-signalBlue hover:text-white transition-colors">
-                            Book Review Boost
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Menu Boost -->
-                <div class="card-lift p-8 rounded-2xl bg-cardBg border border-borderSubtle flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="flex items-center gap-3">
-                                <span class="w-2 h-2 rounded-full bg-tealAccent"></span>
-                                <h3 class="text-xl font-bold">Menu Boost</h3>
-                            </div>
-                            <span class="text-xs font-mono uppercase tracking-widest text-tealAccent font-bold">Get Ordered.</span>
-                        </div>
-                        <p class="text-gray-400 text-base leading-relaxed mb-4">Menu as a clean mobile PDF, plus QR code and A5 card. Perfect for restaurants and bars.</p>
-                        <ul class="text-sm text-gray-300 mb-6 space-y-2">
-                            <li class="flex items-start gap-2"><span class="text-signalBlue mt-0.5">&bull;</span> Delivery: 2 days</li>
-                            <li class="flex items-start gap-2"><span class="text-signalBlue mt-0.5">&bull;</span> Up to 2 pages / ~40 items</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <div class="flex items-baseline gap-3 mb-4">
-                            <span class="text-gray-500 line-through text-lg">UGX 120,000</span>
-                            <span class="text-2xl font-black text-white">UGX 80,000</span>
-                        </div>
-                        <a href="https://wa.me/256758727445?text=Hi%20Gabriel%2C%20I%20am%20interested%20in%20the%20Menu%20Boost%20service." target="_blank" rel="noopener noreferrer" class="press block w-full py-3 rounded-xl bg-signalBlue/10 text-signalBlue text-center font-bold hover:bg-signalBlue hover:text-white transition-colors">
-                            Book Menu Boost
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Menu Boost Plus -->
-                <div class="card-lift p-8 rounded-2xl bg-cardBg border border-borderSubtle flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="flex items-center gap-3">
-                                <span class="w-2 h-2 rounded-full bg-signalBlue"></span>
-                                <h3 class="text-xl font-bold">Menu Boost Plus</h3>
-                            </div>
-                            <span class="text-xs font-mono uppercase tracking-widest text-tealAccent font-bold">Get Ordered, Easily.</span>
-                        </div>
-                        <p class="text-gray-400 text-base leading-relaxed mb-4">A mobile menu web page with a WhatsApp order button, plus QR code and card. Up to 60 items and 10 photos.</p>
-                        <ul class="text-sm text-gray-300 mb-6 space-y-2">
-                            <li class="flex items-start gap-2"><span class="text-signalBlue mt-0.5">&bull;</span> Delivery: 4 days</li>
-                            <li class="flex items-start gap-2"><span class="text-signalBlue mt-0.5">&bull;</span> 2 rounds of changes included</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <div class="flex items-baseline gap-3 mb-4">
-                            <span class="text-gray-500 line-through text-lg">UGX 250,000</span>
-                            <span class="text-2xl font-black text-white">UGX 150,000</span>
-                        </div>
-                        <a href="https://wa.me/256758727445?text=Hi%20Gabriel%2C%20I%20am%20interested%20in%20the%20Menu%20Boost%20Plus%20service." target="_blank" rel="noopener noreferrer" class="press block w-full py-3 rounded-xl bg-signalBlue/10 text-signalBlue text-center font-bold hover:bg-signalBlue hover:text-white transition-colors">
-                            Book Menu Boost Plus
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Visibility Bundle -->
-            <div class="mt-8 card-lift p-8 md:p-10 rounded-3xl bg-gradient-to-r from-signalBlue/10 to-tealAccent/5 border border-signalBlue/30 flex flex-col md:flex-row items-center justify-between gap-6">
-                <div>
-                    <h3 class="text-2xl font-black mb-2">Visibility Bundle</h3>
-                    <p class="text-gray-400 text-base max-w-lg">Found, trusted, ordered. Includes Maps Boost + Review Boost + Menu Boost. Save time and money with the complete package.</p>
-                </div>
-                <div class="flex items-center gap-6 flex-shrink-0">
-                    <div class="text-right">
-                        <p class="text-gray-500 line-through text-lg">UGX 250,000</p>
-                        <p class="text-3xl font-black text-white">UGX 130,000</p>
-                    </div>
-                    <a href="https://wa.me/256758727445?text=Hi%20Gabriel%2C%20I%20am%20interested%20in%20the%20Visibility%20Bundle." target="_blank" rel="noopener noreferrer" class="press px-6 py-4 rounded-xl bg-tealAccent text-black font-bold shadow-lg shadow-tealAccent/20 text-center whitespace-nowrap">
-                        Get Bundle
-                    </a>
-                </div>
-            </div>
-
-            <!-- Boost Rules -->
-            <div class="mt-12 bg-cardBg border border-borderSubtle rounded-2xl p-6 md:p-8">
-                <h4 class="text-sm font-mono uppercase tracking-widest text-tealAccent font-bold mb-4">How Boosts Work</h4>
-                <div class="grid md:grid-cols-2 gap-x-8 gap-y-4 text-sm text-gray-400">
-                    <p><strong class="text-white">Payment:</strong> Under UGX 100k, full payment upfront. UGX 100k and over, 50% to start, 50% before final files.</p>
-                    <p><strong class="text-white">Changes:</strong> One round included, sent as one message. Extra rounds are UGX 20,000 each (2 rounds for Menu Boost Plus).</p>
-                    <p><strong class="text-white">Support:</strong> 7 days of free fixes if something we delivered does not work as described.</p>
-                    <p><strong class="text-white">Website Credit:</strong> The price of any Boost is deducted from a website package bought within 30 days.</p>
-                    <p><strong class="text-white">Ownership:</strong> The client owns the profile. We are added as a manager, never the owner.</p>
-                    <p><strong class="text-white">Google Verification:</strong> Google may need extra time to verify a profile. That time is outside our control.</p>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Care Plans -->
-    <section id="care-plans" class="py-20 md:py-24 px-6 border-t border-borderSubtle">
+    <section class="py-12 px-6 border-t border-white/5">
         <div class="max-w-6xl mx-auto">
-            <div class="section-head text-center max-w-2xl mx-auto mb-14">
-                <span class="text-xs font-mono uppercase tracking-widest text-tealAccent block mb-2">Care Plans</span>
-                <h2 class="h2-tight text-3xl md:text-4xl font-black mb-4">Keep your site working</h2>
-                <p class="text-gray-400 text-base">Monthly edits, backups, and checks. Focus on your business while we handle the tech.</p>
-            </div>
-
-            <div class="bg-cardBg border border-borderSubtle rounded-3xl p-8 md:p-12 text-center max-w-3xl mx-auto shadow-xl">
-                <h3 class="text-2xl font-black mb-3">Monthly Care Plans</h3>
-                <p class="text-gray-400 text-base mb-8 max-w-lg mx-auto">We handle the updates, security checks, and backups so you don't have to. Profile and menu updates after the support window are covered here too. Optional plans start from UGX 50,000/month.</p>
-                <a href="https://wa.me/256758727445?text=Hi%20Gabriel%2C%20I%20would%20like%20to%20know%20more%20about%20your%20Care%20Plans." target="_blank" rel="noopener noreferrer" class="press inline-flex items-center justify-center px-8 py-4 rounded-xl bg-tealAccent text-black font-bold shadow-xl shadow-tealAccent/20">
-                    Ask about Care Plans
-                </a>
+            <h2 class="text-2xl font-bold mb-6">Visibility Boosts</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="p-6 rounded-2xl bg-[#0a1128] border border-blue-900/30">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-lg font-bold">Maps Boost</h3>
+                        <span class="text-xs font-mono text-tealAccent">UGX 50k</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">Google Business Profile setup and optimisation.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-[#0a1128] border border-blue-900/30">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-lg font-bold">Review Boost</h3>
+                        <span class="text-xs font-mono text-tealAccent">UGX 30k</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">QR code, A5 card, and review templates.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-[#0a1128] border border-blue-900/30">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-lg font-bold">Menu Boost</h3>
+                        <span class="text-xs font-mono text-tealAccent">UGX 80k</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">Menu as a mobile PDF, plus QR code and card.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-[#0a1128] border border-blue-900/30">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-lg font-bold">Menu Plus</h3>
+                        <span class="text-xs font-mono text-tealAccent">UGX 150k</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">Mobile menu page with WhatsApp order button.</p>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="site-footer py-8 px-6 bg-black text-center text-sm text-gray-500 border-t border-borderSubtle">
-        <p class="mb-3">
-            <a href="index.html" class="underline hover:text-white transition-colors">Home</a> &nbsp;|&nbsp; 
-            <a href="services.html" class="underline hover:text-white transition-colors">Services</a> &nbsp;|&nbsp; 
-            <a href="prices.html" class="underline hover:text-white transition-colors">Prices</a> &nbsp;|&nbsp; 
-            <a href="faq.html" class="underline hover:text-white transition-colors">FAQs</a>
-        </p>
+    <footer class="py-10 px-6 bg-black text-center text-sm text-gray-500 border-t border-white/5">
         <p>&copy; 2026 Gabriel Digital. All rights reserved. Gulu, Uganda.</p>
     </footer>
 
-    <!-- Floating WhatsApp -->
-    <a href="https://wa.me/256758727445?text=Hi%20Gabriel%2C%20I%20found%20your%20website."
-       target="_blank" rel="noopener noreferrer"
-       aria-label="Chat with Gabriel on WhatsApp"
-       class="fab-whatsapp press fixed z-40 inline-flex items-center px-5 py-3.5 rounded-full bg-whatsapp text-white font-bold text-base shadow-2xl shadow-black/40">
-        Chat on WhatsApp
-    </a>
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const drawer = document.getElementById('mobile-drawer');
+        const overlay = document.getElementById('drawer-overlay');
+        const drawerLinks = document.querySelectorAll('.drawer-link');
+
+        function toggleMenu(show) {
+            if (show) { drawer.classList.add('open'); overlay.classList.add('open'); document.body.style.overflow = 'hidden'; } 
+            else { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.style.overflow = ''; }
+        }
+        menuBtn.addEventListener('click', () => toggleMenu(true));
+        closeBtn.addEventListener('click', () => toggleMenu(false));
+        drawerLinks.forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('open')) toggleMenu(false); });
+    </script>
 </body>
 </html>

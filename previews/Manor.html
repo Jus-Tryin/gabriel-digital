@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forest Hill Manor · Gulu | Menu & WhatsApp Order</title>
+  <style>
+    /* ----- RESET & GLOBAL ----- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    body {
+      background: #ffffff;
+      color: #1a1a1a;
+      line-height: 1.4;
+      padding-bottom: 96px;
+    }
+    h1, h2, h3 {
+      font-weight: 700;
+      color: #0f3d24;
+    }
+    h2 {
+      font-size: 24px;
+      margin: 28px 0 6px;
+      color: #0f3d24;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      color: #666666;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 16px 20px;
+    }
+
+    /* ----- LOGO HEADER BAR (TOP LEFT) ----- */
+    .top-logo {
+      background: #0f3d24;
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+    }
+    .top-logo a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #1a7a4a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    /* ----- BUTTONS (COMPACT, FIT TEXT) ----- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #1a7a4a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      border: 0;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.12s;
+      width: auto;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: #0f5a34;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn.white {
+      background: #ffffff;
+      color: #0f3d24;
+      border: 1px solid #d0e0d6;
+    }
+    .btn.white:hover {
+      background: #f0f7f3;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* ----- HERO (NO PILL BADGE, CLEAN) ----- */
+    header {
+      position: relative;
+      height: 360px;
+      overflow: hidden;
+    }
+    header img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(15,61,36,0.85) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px 16px;
+      color: #ffffff;
+    }
+    .hero-overlay h1 {
+      font-size: 34px;
+      line-height: 1.05;
+      color: #ffffff;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+    .hero-overlay p {
+      margin: 0 0 14px;
+      opacity: 0.94;
+      font-size: 14px;
+      max-width: 440px;
+    }
+
+    /* ----- MENU CARDS (SHRUNK, ROUNDED) ----- */
+    .cat {
+      margin-top: 22px;
+    }
+    .cat:first-of-type {
+      margin-top: 6px;
+    }
+    .cat-title {
+      background: #0f3d24;
+      color: #ffffff;
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .card {
+      border: 1px solid #e6e6e6;
+      border-radius: 20px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      border-color: #b8d5c5;
+      box-shadow: 0 2px 8px rgba(15,61,36,0.05);
+    }
+    .card img {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 14px;
+      flex-shrink: 0;
+    }
+    .card-content {
+      flex: 1;
+      min-width: 0;
+    }
+    .card h3 {
+      font-size: 14px;
+      color: #1a1a1a;
+      margin-bottom: 2px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .card p {
+      font-size: 12px;
+      color: #666666;
+      margin: 2px 0 4px;
+      line-height: 1.3;
+    }
+    .price {
+      font-weight: 800;
+      color: #0f3d24;
+      font-size: 13px;
+    }
+    .qty {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .qty button {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid #1a7a4a;
+      background: #ffffff;
+      color: #1a7a4a;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      padding: 0;
+    }
+    .qty button:hover {
+      background: #1a7a4a;
+      color: #ffffff;
+    }
+    .qty b {
+      min-width: 18px;
+      text-align: center;
+      font-size: 14px;
+      color: #1a1a1a;
+    }
+
+    /* ----- IMPROVED ORDER & BOOKING SECTION ----- */
+    .order-box {
+      background: #f6fbf8;
+      border: 1.5px solid #cce5d6;
+      border-radius: 22px;
+      padding: 20px 16px;
+      margin-top: 26px;
+      box-shadow: 0 4px 16px rgba(15,61,36,0.04);
+    }
+    .order-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .order-box h2 {
+      margin: 0;
+      font-size: 21px;
+      letter-spacing: -0.02em;
+    }
+    .order-badge {
+      background: #e8f5ee;
+      color: #0f3d24;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+    }
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+    label {
+      font-size: 12px;
+      font-weight: 700;
+      display: block;
+      margin: 0 0 4px;
+      color: #0f3d24;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cfe0d6;
+      border-radius: 12px;
+      font-size: 14px;
+      background: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #1a7a4a;
+      box-shadow: 0 0 0 3px rgba(26, 122, 74, 0.12);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 58px;
+    }
+    .total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #d5e8dd;
+    }
+    .total-label {
+      font-size: 13px;
+      color: #556b60;
+      font-weight: 600;
+    }
+    .total {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f3d24;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .preview {
+      white-space: pre-wrap;
+      background: #ffffff;
+      border: 1px dashed #a9c7b9;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      margin-top: 12px;
+      color: #2e2e2e;
+      line-height: 1.5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .order-action {
+      margin-top: 14px;
+    }
+    .order-action .btn {
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 15px;
+    }
+    .order-note {
+      font-size: 11px;
+      color: #777;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* ----- TESTIMONIAL ----- */
+    .testi {
+      background: #0f3d24;
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 22px 18px;
+      margin-top: 28px;
+    }
+    .testi h3 {
+      color: #ffffff;
+      margin-bottom: 10px;
+      font-size: 17px;
+    }
+    .testi p {
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: 0.95;
+    }
+    .testi .meta {
+      margin-top: 12px;
+      opacity: 0.75;
+      font-size: 12px;
+    }
+
+    /* ----- FOOTER ----- */
+    footer {
+      padding: 20px 16px 28px;
+      text-align: center;
+      color: #777777;
+      font-size: 12px;
+      border-top: 1px solid #eaeaea;
+      margin-top: 24px;
+    }
+
+    /* ----- STICKY CART TRAY ICON ----- */
+    .sticky-cart-wrap {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 20;
+    }
+    .cart-tray {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0f3d24;
+      color: #ffffff;
+      padding: 10px 16px 10px 13px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(15,61,36,0.28);
+      transition: transform 0.15s, background 0.2s;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .cart-tray:hover {
+      background: #1a5a38;
+      transform: translateY(-2px);
+    }
+    .cart-tray svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .cart-count-pill {
+      background: #1a7a4a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 2px;
+    }
+
+    /* ----- RESPONSIVE TWEAKS ----- */
+    @media (max-width: 480px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-overlay h1 {
+        font-size: 30px;
+      }
+      .card img {
+        width: 62px;
+        height: 62px;
+      }
+      .card {
+        padding: 9px 10px;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP LEFT LOGO BAR -->
+  <div class="top-logo">
+    <a href="#">
+      <span class="logo-mark">FH</span>
+      Forest Hill Manor
+    </a>
+  </div>
+
+  <!-- HERO -->
+  <header>
+    <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1200&q=80" alt="Lush garden at Forest Hill Manor">
+    <div class="hero-overlay">
+      <h1>Forest Hill<br>Manor</h1>
+      <p>A quiet garden sanctuary in Gulu. Good food, birdsong, and space to breathe.</p>
+      <div class="btn-row">
+        <a class="btn" href="#menu">View Menu</a>
+        <a class="btn white" href="#order">Book / Order on WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <div class="wrap">
+    <h2>About</h2>
+    <p class="sub">Tucked in Senior Quarters, away from the hustle of Gulu town. Lush gardens, mature trees, outdoor seating, and evening fairy lights. Perfect for lunch, family time, dates, and small events.</p>
+
+    <h2 id="menu">Menu — Tap + to Add</h2>
+    <p class="sub">Prices in UGX. Demo prices within 20,000 – 40,000 range.</p>
+
+    <div id="menuList"></div>
+
+    <!-- IMPROVED ORDER & BOOKING BOX -->
+    <div class="order-box" id="order">
+      <div class="order-header">
+        <h2>Your Order & Booking</h2>
+        <span class="order-badge">WhatsApp</span>
+      </div>
+      <p class="sub" style="margin-bottom:8px; font-size:13px;">Add dishes above, then fill in your details.</p>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Your Name *</label>
+          <input id="name" placeholder="Name" autocomplete="name">
+        </div>
+        <div class="form-field">
+          <label>Location *</label>
+          <input id="location" placeholder="Location">
+        </div>
+        <div class="form-field">
+          <label>Order Type</label>
+          <select id="type">
+            <option>Dine-in</option>
+            <option>Takeaway</option>
+            <option>Delivery</option>
+            <option>Table Booking Only</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Notes (optional)</label>
+          <input id="notes" placeholder="Less spicy, 2 people, 1pm">
+        </div>
+      </div>
+
+      <div class="total-row">
+        <span class="total-label">Order Total</span>
+        <div class="total" id="totalText">UGX 0</div>
+      </div>
+
+      <div class="preview" id="preview">Your WhatsApp message will appear here...</div>
+
+      <div class="order-action">
+        <button class="btn" onclick="sendWhatsApp()">Send Order on WhatsApp →</button>
+        <p class="order-note">Sends to Forest Hill Manor: +256 781 102 622</p>
+      </div>
+    </div>
+
+    <!-- TESTIMONIAL -->
+    <div class="testi">
+      <h3>What Guests Say</h3>
+      <p>"A unique oasis of tranquility. Beautiful garden, super kind staff. My favourite meal was fried fish with Dodo greens and Irish wedges, and the passion fruit + watermelon + lemon cocktail was heavenly."</p>
+      <p class="meta">— Guest Review · Food 4/5 · Service 5/5 · Atmosphere 5/5</p>
+    </div>
+
+    <!-- FIND US -->
+    <h2>Find Us</h2>
+    <p class="sub">
+      Senior Quarters, Gulu, Uganda<br>
+      WhatsApp: 0781 102 622<br>
+      Breakfast · Brunch · Lunch · Dinner<br>
+      <span style="display:inline-block; margin-top:6px; font-size:13px; color:#0f3d24;">Kid-friendly · Groups · Outdoor seating</span>
+    </p>
+  </div>
+
+  <!-- STICKY CART TRAY ICON (DRINK + BOWL TRAY) -->
+  <div class="sticky-cart-wrap">
+    <a class="cart-tray" href="#order" aria-label="View your order">
+      <!-- Custom tray icon with drink cup + bowl -->
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Tray base -->
+        <path d="M4 21H28L25.5 26.5C25.1 27.4 24.2 28 23.2 28H8.8C7.8 28 6.9 27.4 6.5 26.5L4 21Z" fill="#E8F5EE" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
+        <!-- Drink cup on left -->
+        <path d="M8.5 11.5H13.5L12.8 19.5H9.2L8.5 11.5Z" fill="#1A7A4A" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M10.2 8.5H11.8V11.5H10.2V8.5Z" fill="#FFFFFF"/>
+        <path d="M14 7.5L16.5 10.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Bowl on right -->
+        <path d="M16.5 14.5H25.5C25.5 18.2 22.8 21 19.5 21H16.5V14.5Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M17.5 13H24.5" stroke="#E8F5EE" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span id="cartCount">0</span>
+    </a>
+  </div>
+
+  <footer>Forest Hill Manor · Demo by Gabriel Digital · Photos: Unsplash</footer>
+
+  <script>
+    (function() {
+      const MENU = [
+        { id: 1, cat: "UGANDAN SPECIALS", name: "Fried Fish + Dodo Greens + Irish Wedges", desc: "Guest favourite. Crispy fried fish, fresh dodo greens, golden wedges.", price: 35000, img: "https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?w=400&q=80" },
+        { id: 2, cat: "UGANDAN SPECIALS", name: "Grilled Chicken + Matooke", desc: "Char-grilled chicken, steamed matooke, groundnut sauce.", price: 32000, img: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=400&q=80" },
+        { id: 3, cat: "UGANDAN SPECIALS", name: "Beef Stew + Rice / Posho", desc: "Slow-cooked beef stew, your choice of rice or posho.", price: 28000, img: "https://images.unsplash.com/photo-1547592180-85f173990554?w=400&q=80" },
+        { id: 4, cat: "CASUAL FAVOURITES", name: "Beef Burger + Home Fries", desc: "Juicy beef burger, cheese, home-cut fries.", price: 30000, img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" },
+        { id: 5, cat: "CASUAL FAVOURITES", name: "Chicken Burger + Fries", desc: "Crispy chicken, fresh salad, fries.", price: 28000, img: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=400&q=80" },
+        { id: 6, cat: "DRINKS & COFFEE", name: "Passion + Watermelon + Lemon Cocktail", desc: "Heavenly house special. Fresh passion, watermelon, lemon slice.", price: 20000, img: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400&q=80" },
+        { id: 7, cat: "DRINKS & COFFEE", name: "Fresh Coffee / Tea", desc: "Ugandan coffee, brewed fresh. Tea options available.", price: 20000, img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80" }
+      ];
+
+      let cart = {};
+
+      function fmt(n) {
+        return "UGX " + n.toLocaleString();
+      }
+
+      function renderMenu() {
+        const el = document.getElementById('menuList');
+        if (!el) return;
+        let lastCat = "";
+        el.innerHTML = MENU.map(m => {
+          let header = "";
+          if (m.cat !== lastCat) {
+            header = `<div class="cat"><span class="cat-title">${m.cat}</span></div>`;
+            lastCat = m.cat;
+          }
+          const qty = cart[m.id] || 0;
+          return header + `
+            <div class="card">
+              <img src="${m.img}" alt="${m.name}" loading="lazy">
+              <div class="card-content">
+                <h3>${m.name}</h3>
+                <p>${m.desc}</p>
+                <div class="price">${fmt(m.price)}</div>
+              </div>
+              <div class="qty">
+                <button onclick="changeQty(${m.id}, -1)" aria-label="Decrease quantity">−</button>
+                <b>${qty}</b>
+                <button onclick="changeQty(${m.id}, 1)" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      window.changeQty = function(id, d) {
+        cart[id] = Math.max(0, (cart[id] || 0) + d);
+        if (cart[id] === 0) delete cart[id];
+        renderMenu();
+        updatePreview();
+      };
+
+      function updatePreview() {
+        const name = document.getElementById('name')?.value || "[Your Name]";
+        const loc = document.getElementById('location')?.value || "[Your Location]";
+        const type = document.getElementById('type')?.value || "Dine-in";
+        const notes = document.getElementById('notes')?.value || "";
+
+        let lines = [];
+        let total = 0;
+        let count = 0;
+
+        MENU.forEach(m => {
+          if (cart[m.id]) {
+            lines.push(`${cart[m.id]}x ${m.name} - ${fmt(m.price * cart[m.id])}`);
+            total += m.price * cart[m.id];
+            count += cart[m.id];
+          }
+        });
+
+        const totalEl = document.getElementById('totalText');
+        if (totalEl) totalEl.innerText = fmt(total);
+
+        const cartEl = document.getElementById('cartCount');
+        if (cartEl) {
+          cartEl.innerText = count === 0 ? '0' : (count > 9 ? '9+' : `${count}`);
+        }
+
+        let msg = `Hi Forest Hill Manor, I'd like to order:\n\n${lines.length ? lines.join('\n') : '(No items selected yet)'}\n\nTotal: ${fmt(total)}\nOrder Type: ${type}\nName: ${name}\nLocation: ${loc}`;
+        if (notes.trim()) msg += `\nNotes: ${notes.trim()}`;
+
+        const previewEl = document.getElementById('preview');
+        if (previewEl) previewEl.innerText = msg;
+
+        return msg;
+      }
+
+      window.sendWhatsApp = function() {
+        const name = document.getElementById('name')?.value.trim() || "";
+        const loc = document.getElementById('location')?.value.trim() || "";
+        if (!name) { alert("Please add your name"); return; }
+        if (!loc) { alert("Please add your location"); return; }
+        if (Object.keys(cart).length === 0) { alert("Please add at least 1 dish"); return; }
+
+        const msg = updatePreview();
+        window.open("https://wa.me/256781102622?text=" + encodeURIComponent(msg), "_blank");
+      };
+
+      function attachFormListeners() {
+        ['name', 'location', 'type', 'notes'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('input', updatePreview);
+        });
+      }
+
+      renderMenu();
+      attachFormListeners();
+      updatePreview();
+    })();
+  </script>
+</body>
+</html>

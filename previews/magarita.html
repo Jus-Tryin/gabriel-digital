@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margarita Delight Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Quicksand:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--main:#E75480;--dark:#582031;--light:#CF9CAB;--accent:#58B3F2;--ease:cubic-bezier(.23,1,.32,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Nunito,sans-serif;color:var(--dark);background:#fff}
+button{font-family:Quicksand,sans-serif;cursor:pointer;transition:transform 160ms var(--ease),opacity 160ms ease}
+button:active{transform:scale(.97)}
+header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:var(--dark);color:#fff}
+.logo{font-family:Fraunces,serif;font-size:22px}.logo span{color:var(--main)}
+.cart{background:var(--accent);color:var(--dark);border:0;padding:10px 16px;border-radius:999px}
+.hero{min-height:72svh;display:flex;align-items:flex-end;padding:48px 5%;color:#fff;background:linear-gradient(to top,rgba(88,32,49,.88),rgba(88,32,49,.08)),url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1800&auto=format&fit=crop') center/cover}
+.hero h1{font-family:Fraunces,serif;font-size:clamp(40px,9vw,76px);line-height:.95;max-width:650px}
+.hero p{margin:14px 0 20px;max-width:520px}
+.btn{background:var(--accent);color:var(--dark);border:0;padding:13px 22px;border-radius:999px}
+.categories{display:flex;gap:10px;overflow-x:auto;padding:20px 5%;scrollbar-width:none}
+.categories button{white-space:nowrap;padding:9px 16px;border-radius:999px;border:2px solid var(--main);background:#fff;color:var(--dark)}
+.categories button.active{background:var(--main);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:4px 5% 54px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:20px}}
+.card{border:1px solid #f0e3e7;border-radius:18px;overflow:hidden;background:#fff;opacity:0;transform:translateY(8px);animation:in 420ms var(--ease) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+@media(hover:hover) and (pointer:fine){.card:hover img{transform:scale(1.04)}}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;transition:transform 300ms var(--ease)}
+.info{padding:13px}.info h3{font-family:Fraunces,serif;font-size:17px;line-height:1.15}
+.info p{font-size:13px;opacity:.82;margin-top:5px}
+.price{font-family:Quicksand,sans-serif;color:var(--main);margin:9px 0}
+.info .btn{width:100%;padding:11px 8px}
+.order{background:var(--light);padding:42px 5%}
+.order h2{font-family:Fraunces,serif;font-size:34px;margin-bottom:18px}
+form{display:grid;gap:12px;max-width:680px}
+@media(min-width:700px){form{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}}
+label{font-family:Quicksand,sans-serif;font-size:13px}
+input,select,textarea{width:100%;margin-top:6px;padding:13px;border:0;border-radius:12px;font-family:Nunito,sans-serif;color:var(--dark);background:#fff}
+footer{background:var(--dark);color:#fff;text-align:center;padding:36px 5%}
+footer h2{font-family:Fraunces,serif}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="logo">Margarita <span>Delight</span></div>
+<button class="cart" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Cart (<span id="count">0</span>)</button></header>
+
+<section class="hero"><div>
+<h1>Fresh Cakes, Made to Delight</h1>
+<p>Birthday, wedding and celebration cakes, baked fresh and ordered in minutes.</p>
+<button class="btn" onclick="document.querySelector('.grid').scrollIntoView({behavior:'smooth'})">Order a Cake</button>
+</div></section>
+
+<nav class="categories" id="cats"></nav>
+<main class="grid" id="grid"></main>
+
+<section class="order" id="order">
+<h2>Your Order Details</h2>
+<form id="form">
+<label>Your name<input id="name" required placeholder="e.g. Sarah"></label>
+<label>What is the cake for?
+<select id="occasion"><option>Birthday</option><option>Wedding</option><option>Anniversary</option><option>Baby Shower</option><option>Graduation</option><option>Just because</option><option>Other</option></select></label>
+<label class="wide">What should we write on it?<input id="message" placeholder="e.g. Happy 25th Birthday Sarah!"></label>
+<label>Date needed<input id="date" type="date" required></label>
+<label>Pickup or delivery?
+<select id="method"><option>Pickup</option><option>Delivery</option></select></label>
+<label class="wide">Anything else? Flavour, size, colours, allergies...
+<textarea id="notes" rows="3" placeholder="Tell us anything else..."></textarea></label>
+<button class="btn wide" type="submit">Send Order on WhatsApp</button>
+</form>
+</section>
+
+<footer><h2>Margarita Delight Bakery</h2><p>Fresh daily. Custom orders welcome.</p><p>Open Mon to Sun, 8am to 8pm</p></footer>
+
+<script>
+const img=id=>`https://images.unsplash.com/${id}?q=80&w=800&auto=format&fit=crop`;
+const cakes=[
+{name:"Chocolate Fudge",cat:"Chocolate",price:85000,desc:"Rich chocolate, fudge frosting.",img:img("photo-1578985545062-69928b1d9587")},
+{name:"Strawberry Delight",cat:"Birthday",price:80000,desc:"Fresh strawberries and cream.",img:img("photo-1565958011703-44f9829ba187")},
+{name:"Birthday Celebration",cat:"Birthday",price:95000,desc:"Colourful, fun, made to celebrate.",img:img("photo-1464349095431-e9a21285b5f3")},
+{name:"Elegant White",cat:"Wedding",price:250000,desc:"Tiered wedding cake, custom design.",img:img("photo-1535141192574-5d4897c12636")},
+{name:"Assorted Pastries",cat:"Cupcakes",price:35000,desc:"Fresh pastries, box of 6.",img:img("photo-1558961363-fa8fdf82db35")},
+{name:"Sweet Cupcakes",cat:"Cupcakes",price:30000,desc:"Soft cupcakes, assorted flavours.",img:img("photo-1486427944299-d1955d23e34d")}
+];
+let cart=[],filter="All";
+const cats=["All","Birthday","Wedding","Chocolate","Cupcakes"];
+function renderCats(){
+ document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c===filter?'active':''}" onclick="filter='${c}';render()">${c}</button>`).join('');
+}
+function render(){
+ renderCats();
+ document.getElementById('grid').innerHTML=cakes
+ .filter(c=>filter==="All"||c.cat===filter)
+ .map((c,i)=>`<article class="card" style="animation-delay:${i*45}ms">
+ <img src="${c.img}" alt="${c.name}" loading="lazy">
+ <div class="info"><h3>${c.name}</h3><p>${c.desc}</p>
+ <div class="price">UGX ${c.price.toLocaleString()}</div>
+ <button class="btn" onclick="add('${c.name}',${c.price})">Add to Cart</button></div></article>`).join('');
+}
+function add(name,price){cart.push({name,price});document.getElementById('count').textContent=cart.length}
+document.getElementById('form').onsubmit=e=>{
+ e.preventDefault();
+ if(!cart.length)return alert('Please add at least one cake first.');
+ const total=cart.reduce((s,c)=>s+c.price,0);
+ const v=id=>document.getElementById(id).value;
+ const text=`Hello Margarita Delight Bakery!\n\nName: ${v('name')}\nOrder: ${cart.map(c=>c.name).join(', ')}\nTotal: UGX ${total.toLocaleString()}\nFor: ${v('occasion')}\nWrite on cake: ${v('message')||'-'}\nDate needed: ${v('date')}\n${v('method')}\nNotes: ${v('notes')||'-'}`;
+ window.open('https://wa.me/256774700656?text='+encodeURIComponent(text));
+};
+render();
+</script>
+</body>
+</html>

@@ -1,198 +1,210 @@
 /* ==========================================================================
-   Gabriel Digital — Custom Styles
-   Platform layer (mobile-native) + Apple design polish
-   Order:
-   1. Platform layer    (tap, scroll, safe areas, inputs)
-   2. Materials         (translucent header, tiered surfaces)
-   3. Typography        (size-specific tracking/leading)
-   4. Press feedback    (:active on pointer-down)
-   5. Hover gating      (@media hover:hover only)
-   6. Motion            (scroll reveal, entrance)
-   7. Lightbox
-   8. Reduced motion / transparency
+   Gabriel Digital — Shared Design System (Light + Dark)
    ========================================================================== */
 
-/* ---------- 1. Platform layer ---------- */
+:root {
+  --bg: #f8fafc;
+  --bg-soft: #f1f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+  --card-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  --teal: #0d9488;
+  --blue: #2563eb;
+  --accent-grad: linear-gradient(90deg, #14b8a6, #3b82f6);
+  --wa: #25D366;
+  --wa-text: #052e16;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html.dark {
+  --bg: #050505;
+  --bg-soft: #0a1128;
+  --surface: #0a1128;
+  --surface-2: #111827;
+  --text: #ffffff;
+  --text-muted: #9ca3af;
+  --border: rgba(0, 204, 204, 0.18);
+  --card-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 28px rgba(0, 85, 255, 0.08);
+  --teal: #00CCCC;
+  --blue: #3B82F6;
+  --accent-grad: linear-gradient(90deg, #2DD4BF, #3B82F6);
+}
+
+* { box-sizing: border-box; }
 html {
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
   scroll-padding-top: 5rem;
-  background: #000;
+  background: var(--bg);
 }
-
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
-
 body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
   overscroll-behavior-y: none;
+  transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out);
 }
 
-a, button, [role="button"], .press {
-  touch-action: manipulation;
-}
-
+a, button, [role="button"], .press { touch-action: manipulation; }
 button, .press, [role="button"] {
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
 }
 
-img { -webkit-user-drag: none; }
-
-/* Safe areas */
-.safe-top { padding-top: env(safe-area-inset-top, 0px); }
-.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
-
-.site-header {
-  padding-top: env(safe-area-inset-top, 0px);
-}
-
-.fab-whatsapp {
-  right: calc(16px + env(safe-area-inset-right, 0px));
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-}
-
-.site-footer {
-  padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
-}
-
-/* Inputs: 16px floor stops iOS zoom-on-focus */
-input, textarea, select {
-  font-size: 16px;
-}
-
-/* Minimum tap targets */
-.tap-target { min-height: 44px; }
-
-/* ---------- 2. Materials ---------- */
-.site-header {
-  background: rgba(0, 0, 0, 0.72);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-/* ---------- 3. Typography ---------- */
-h1, h2, h3 { text-wrap: balance; }
-.display {
-  letter-spacing: -0.025em;
-  line-height: 1.05;
-}
-.h2-tight { letter-spacing: -0.02em; }
+img { -webkit-user-drag: none; max-width: 100%; height: auto; }
+h1, h2, h3 { text-wrap: balance; letter-spacing: -0.025em; line-height: 1.1; }
 p { text-wrap: pretty; }
 
-/* ---------- 4. Press feedback ---------- */
+/* Typography helpers */
+.display { letter-spacing: -0.025em; line-height: 1.05; font-weight: 900; }
+.gradient-text {
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+.slogan-text {
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
+  border-bottom: 1px solid var(--border);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.header-container {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  height: 64px;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
+.header-logo { height: 32px !important; width: auto !important; max-width: 100px !important; }
+
+/* Theme toggle pill */
+.theme-toggle {
+  width: 44px; height: 26px; border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  position: relative; cursor: pointer;
+  display: inline-flex; align-items: center; padding: 3px;
+  flex-shrink: 0;
+}
+.theme-toggle .thumb {
+  width: 18px; height: 18px; border-radius: 999px;
+  background: var(--accent-grad);
+  transition: transform 220ms var(--ease-out);
+}
+html.dark .theme-toggle .thumb { transform: translateX(18px); }
+
+/* Menu button */
+.menu-button {
+  display: inline-flex !important;
+  align-items: center; gap: 6px;
+  padding: 8px 12px; border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px; font-weight: 600;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+/* Drawer */
+#mobile-drawer {
+  position: fixed !important; top: 0 !important; right: 0 !important;
+  height: 100dvh !important; width: 280px !important; z-index: 100 !important;
+  background: var(--surface) !important;
+  border-left: 1px solid var(--border) !important;
+  transform: translateX(100%) !important;
+  transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1) !important;
+  padding: 24px !important; display: flex !important; flex-direction: column !important;
+  box-shadow: -10px 0 40px rgba(0,0,0,0.25) !important;
+}
+html.dark #mobile-drawer { box-shadow: -10px 0 40px rgba(0,0,0,0.9) !important; }
+#mobile-drawer.open { transform: translateX(0) !important; }
+#drawer-overlay {
+  position: fixed !important; inset: 0 !important;
+  background: rgba(0,0,0,0.65) !important; z-index: 90 !important;
+  opacity: 0; pointer-events: none;
+  transition: opacity 260ms ease !important;
+  backdrop-filter: blur(4px) !important;
+}
+#drawer-overlay.open { opacity: 1; pointer-events: auto; }
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 22px; border-radius: 999px;
+  background: var(--accent-grad); color: #fff;
+  font-weight: 700; font-size: 14px; text-decoration: none;
+}
+.btn-whatsapp {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 22px; border-radius: 999px;
+  background: var(--wa); color: var(--wa-text);
+  font-weight: 700; font-size: 14px; text-decoration: none;
+}
+
+/* Cards */
+.gd-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+}
+
+/* Press feedback */
 .press {
-  transition-property: transform, background-color, box-shadow, opacity, color, border-color;
-  transition-duration: 120ms;
-  transition-timing-function: cubic-bezier(.2, .8, .2, 1);
+  transition: transform 140ms var(--ease-out),
+              background-color 140ms var(--ease-out),
+              border-color 140ms var(--ease-out),
+              color 140ms var(--ease-out);
 }
 .press:active { transform: scale(0.97); }
 
-/* Card group press (portfolio tiles) */
-.tile {
-  transition: transform 120ms cubic-bezier(.2, .8, .2, 1),
-              box-shadow 200ms cubic-bezier(.2, .8, .2, 1),
-              border-color 200ms ease;
-}
-.tile:active { transform: scale(0.985); }
-
-/* ---------- 5. Hover (desktop only) ---------- */
 @media (hover: hover) and (pointer: fine) {
   .press:hover { transform: translateY(-1px); }
   .press:hover:active { transform: scale(0.97); }
-
-  .card-lift {
-    transition: transform 260ms cubic-bezier(.2, .8, .2, 1),
-                box-shadow 260ms cubic-bezier(.2, .8, .2, 1),
-                border-color 260ms ease;
-  }
-  .card-lift:hover { transform: translateY(-4px); }
-
-  .tile:hover { transform: scale(1.02); }
+  .gd-card:hover { border-color: color-mix(in srgb, var(--teal) 45%, var(--border)); }
 }
 
-/* ---------- 6. Motion ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes gd-rise {
-    from { opacity: 0; transform: translateY(18px); }
-    to   { opacity: 1; transform: none; }
-  }
-  .entrance > * { animation: gd-rise 700ms cubic-bezier(.2, .8, .2, 1) backwards; }
-  .entrance > :nth-child(2) { animation-delay: 80ms; }
-  .entrance > :nth-child(3) { animation-delay: 160ms; }
-  .entrance > :nth-child(4) { animation-delay: 240ms; }
-}
-
-/* Scroll reveal — only on when JS adds html.js-reveal */
-html.js-reveal .reveal {
-  opacity: 0;
-  transform: translateY(24px);
-}
+/* Scroll reveal */
+html.js-reveal .reveal { opacity: 0; transform: translateY(20px); }
 html.js-reveal .reveal.in {
-  opacity: 1;
-  transform: none;
-  transition: opacity 650ms cubic-bezier(.2, .8, .2, 1),
-              transform 650ms cubic-bezier(.2, .8, .2, 1);
+  opacity: 1; transform: none;
+  transition: opacity 620ms var(--ease-out), transform 620ms var(--ease-out);
 }
 
-/* ---------- 7. Lightbox ---------- */
-#lightboxModal {
-  opacity: 0;
-  transition: opacity 220ms cubic-bezier(.2, .8, .2, 1);
-  overscroll-behavior: contain;
-  padding: calc(1rem + env(safe-area-inset-top, 0px))
-           calc(1rem + env(safe-area-inset-right, 0px))
-           calc(1rem + env(safe-area-inset-bottom, 0px))
-           calc(1rem + env(safe-area-inset-left, 0px));
-}
-#lightboxModal.is-open { opacity: 1; }
+/* Safe areas + inputs */
+input, textarea, select { font-size: 16px; }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
 
-#lightboxClose {
-  top: calc(1.25rem + env(safe-area-inset-top, 0px));
-  right: calc(1.25rem + env(safe-area-inset-right, 0px));
-}
-
-#lightboxImg {
-  opacity: 0;
-  transform: scale(0.88);
-  transition: transform 260ms cubic-bezier(.2, .8, .2, 1),
-              opacity 220ms ease-out;
-}
-#lightboxModal.is-open #lightboxImg {
-  opacity: 1;
-  transform: none;
-}
-
-#lightboxCaption {
-  opacity: 0;
-  transition: opacity 220ms ease-out 60ms;
-}
-#lightboxModal.is-open #lightboxCaption { opacity: 1; }
-
-/* ---------- 8. Reduced motion / transparency ---------- */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  #lightboxImg,
-  #lightboxModal.is-open #lightboxImg {
-    transform: none !important;
-    transition: opacity 150ms linear;
-  }
-  .press:active,
-  .tile:active { transform: none; }
-  .entrance > * { animation: none; }
-  html.js-reveal .reveal {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .site-header {
-    background: #000;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
+  .press:active { transform: none; }
+  html.js-reveal .reveal { opacity: 1; transform: none; }
 }

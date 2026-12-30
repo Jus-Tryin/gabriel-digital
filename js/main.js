@@ -1,72 +1,112 @@
 (function () {
   'use strict';
 
-  /* ---------- Lightbox ---------- */
-  var modal   = document.getElementById('lightboxModal');
+  /* ---------- Lightbox (safe on pages without #lightboxModal) ---------- */
+  var modal    = document.getElementById('lightboxModal');
   var modalImg = document.getElementById('lightboxImg');
   var modalCap = document.getElementById('lightboxCaption');
   var hideTimer = null;
 
-  window.openLightbox = function (src, caption, origin) {
-    clearTimeout(hideTimer);                     // interruptible: cancel a pending close
-    modalImg.src = src;
-    modalCap.textContent = caption || '';
-    modal.style.display = 'flex';
-    document.body.style.overflow = 'hidden';     // page behind must not scroll
+  if (modal && modalImg && modalCap) {
+    window.openLightbox = function (src, caption, origin) {
+      clearTimeout(hideTimer);
+      modalImg.src = src;
+      modalCap.textContent = caption || '';
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
 
-    if (origin && origin.getBoundingClientRect && modalImg.offsetWidth > 0) {
-      var r  = origin.getBoundingClientRect();
-      var ox = r.left + r.width  / 2 - modalImg.offsetLeft;
-      var oy = r.top  + r.height / 2 - modalImg.offsetTop;
-      modalImg.style.transformOrigin = ox + 'px ' + oy + 'px';
-    } else {
-      modalImg.style.transformOrigin = '50% 50%';
-    }
-    void modal.offsetWidth;                      // commit start state, then animate
-    modal.classList.add('is-open');
-  };
+      if (origin && origin.getBoundingClientRect && modalImg.offsetWidth > 0) {
+        var r  = origin.getBoundingClientRect();
+        var ox = r.left + r.width  / 2 - modalImg.offsetLeft;
+        var oy = r.top  + r.height / 2 - modalImg.offsetTop;
+        modalImg.style.transformOrigin = ox + 'px ' + oy + 'px';
+      } else {
+        modalImg.style.transformOrigin = '50% 50%';
+      }
+      void modal.offsetWidth;
+      modal.classList.add('is-open');
+    };
 
-  window.closeLightbox = function () {
-    modal.classList.remove('is-open');
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(function () {
-      if (!modal.classList.contains('is-open')) {
-        modal.style.display = 'none';
+    window.closeLightbox = function () {
+      modal.classList.remove('is-open');
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () {
+        if (!modal.classList.contains('is-open')) {
+          modal.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      }, 280);
+    };
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) window.closeLightbox();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+        window.closeLightbox();
+      }
+    });
+  }
+
+  /* ---------- Mobile Drawer ---------- */
+  var menuBtn    = document.getElementById('menu-btn');
+  var closeBtn   = document.getElementById('close-menu-btn');
+  var drawer     = document.getElementById('mobile-drawer');
+  var overlay    = document.getElementById('drawer-overlay');
+  var drawerLinks = document.querySelectorAll('.drawer-link');
+
+  if (drawer && overlay && menuBtn) {
+    window.toggleMenu = function (show) {
+      if (show) {
+        drawer.classList.add('open');
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      } else {
+        drawer.classList.remove('open');
+        overlay.classList.remove('open');
         document.body.style.overflow = '';
       }
-    }, 280);
-  };
+    };
 
-  modal.addEventListener('click', function (e) {
-    if (e.target === modal) window.closeLightbox();
-  });
+    menuBtn.addEventListener('click', function () { window.toggleMenu(true); });
+    if (closeBtn) closeBtn.addEventListener('click', function () { window.toggleMenu(false); });
+    drawerLinks.forEach(function (link) {
+      link.addEventListener('click', function () { window.toggleMenu(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) {
+        window.toggleMenu(false);
+      }
+    });
+  }
 
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-      window.closeLightbox();
-    }
-  });
-
-  /* ---------- Scroll reveal ---------- */
+  /* ---------- Scroll reveal (new redesign selectors) ---------- */
   try {
     if (!('IntersectionObserver' in window)) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     var selectors = [
-      '#services .section-head', '#services .grid > div',
-      '#packages .section-head', '#packages .grid > div',
-      '#offer .section-head',    '#offer .offer-card',
-      '#portfolio .section-head','#portfolio .grid > div',
-      '#contact .cta-inner'
+      'main section h2',
+      'main section h1',
+      '.gd-card',
+      '#portfolio .grid > div',
+      '.slogan-text'
     ];
 
     var items = [];
+    var seen = new Set();
+
     selectors.forEach(function (sel) {
       var list = document.querySelectorAll(sel);
       for (var i = 0; i < list.length; i++) {
-        items.push({ el: list[i], delay: (i % 3) * 80 });
+        var el = list[i];
+        if (seen.has(el)) continue;
+        seen.add(el);
+        items.push({ el: el, delay: (i % 3) * 70 });
       }
     });
+
     if (!items.length) return;
 
     document.documentElement.classList.add('js-reveal');
@@ -77,7 +117,7 @@
         var el = entry.target;
         io.unobserve(el);
         el.classList.add('in');
-        setTimeout(function () {                 // hand back to normal styles
+        setTimeout(function () {
           el.classList.remove('reveal', 'in');
           el.style.transitionDelay = '';
         }, 900);
